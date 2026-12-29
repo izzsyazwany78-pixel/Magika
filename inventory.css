@@ -1,0 +1,42 @@
+/* MAGIKA — Classic fantasy inventory */
+.inventory-ui{color:#eadbb8;font-family:Georgia,"Times New Roman",serif}
+.inv-summary{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid #a9874d;border-radius:12px;background:linear-gradient(120deg,#183b2b,#10271d);box-shadow:inset 0 0 0 2px #d5b46b20}
+.inv-summary-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #d7b66f;border-radius:50%;color:#f5d995;font-size:23px;background:#0c2119}
+.inv-summary-copy{display:grid;gap:3px;min-width:0;flex:1}
+.inv-summary-copy strong{font-size:14px;color:#f3d995}
+.inv-summary-copy span{font-size:10px;color:#c9b991}
+.inv-total{text-align:center;min-width:48px;border-left:1px solid #c4a46655;padding-left:10px}
+.inv-total b{display:block;font-size:19px;color:#ffe5a6}
+.inv-total small{font-size:8px;letter-spacing:.12em;color:#c9b991}
+.inv-tools{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:12px 0 9px;flex-wrap:wrap}
+.inv-search{display:flex;align-items:center;gap:7px;min-width:180px;flex:1;padding:0 10px;border:1px solid #8f7445;border-radius:8px;background:#0a1c15;color:#e9d7ad}
+.inv-search span{font-size:22px;color:#d9b86e}
+.inv-search input{width:100%;min-width:0;padding:10px 0;border:0;outline:0;background:transparent;color:#fff0ca;font:13px Georgia,serif}
+.inv-search input::placeholder{color:#9f987e}
+.inv-capacity{font-size:10px;color:#c8b98f;white-space:nowrap}
+.inv-categories{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:thin}
+.inv-category{flex:0 0 auto;padding:7px 11px;border:1px solid #78633f;border-radius:20px;background:#13291f;color:#d9c69a;font:11px Georgia,serif}
+.inv-category.active{border-color:#edcf88;background:linear-gradient(#d8b96f,#a97b38);color:#241b10;font-weight:bold;box-shadow:0 2px 7px #0005}
+.inv-grid-wrap{max-height:min(34vh,290px);min-height:105px;overflow:auto;padding:2px 2px 7px}
+.inv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.inv-slot{position:relative;display:flex;min-width:0;min-height:94px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px 7px;border:1px solid #8b7449;border-radius:9px;background:linear-gradient(145deg,#263d30,#101f19);color:#f4e4bf;box-shadow:inset 0 0 0 2px #d4b36b12,0 2px 5px #0005}
+.inv-slot:after{content:"";position:absolute;inset:3px;border:1px solid #d8bd7b30;border-radius:6px;pointer-events:none}
+.inv-slot.chosen{outline:2px solid #f0d18a;outline-offset:1px;background:linear-gradient(145deg,#4a482e,#17291e)}
+.inv-item-icon{display:grid;place-items:center;height:39px;font-size:27px;filter:drop-shadow(0 2px 2px #0008)}
+.inv-item-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#f1dfb7}
+.inv-item-qty{position:absolute;right:7px;top:5px;z-index:1;padding:2px 4px;border:1px solid #c8a96c;border-radius:5px;background:#0a1b14;color:#ffe5a6;font:bold 9px Georgia,serif}
+.inv-rarity-dot{position:absolute;left:7px;top:8px;width:6px;height:6px;border-radius:50%;background:#bcb7a7;box-shadow:0 0 5px currentColor}
+.rarity-common{border-color:#9e9b8c}.rarity-uncommon{border-color:#75a878}.rarity-rare{border-color:#72a9d6}.rarity-epic{border-color:#ad83d5}.rarity-legendary{border-color:#d8aa55}.rarity-mythical{border-color:#d4778d}
+.rarity-uncommon .inv-rarity-dot,.rarity-swatch.uncommon{background:#75a878}.rarity-rare .inv-rarity-dot,.rarity-swatch.rare{background:#72a9d6}.rarity-epic .inv-rarity-dot,.rarity-swatch.epic{background:#ad83d5}.rarity-legendary .inv-rarity-dot,.rarity-swatch.legendary{background:#d8aa55}.rarity-mythical .inv-rarity-dot,.rarity-swatch.mythical{background:#d4778d}
+.inv-empty{display:grid;justify-items:center;gap:5px;padding:24px 8px;color:#cdbb91;text-align:center}
+.inv-empty span{font-size:27px;color:#d8b66e}.inv-empty strong{font-size:13px;color:#f2d995}.inv-empty small{font-size:10px}
+.inv-prompt{padding:10px 5px;text-align:center;color:#bfae86;font-size:10px;border-top:1px solid #b4935440}.inv-prompt span{color:#e5c77f}
+.inv-detail{display:flex;align-items:center;gap:12px;margin-top:9px;padding:11px;border:1px solid #a3834d;border-radius:10px;background:linear-gradient(130deg,#1b3427,#0d2018);box-shadow:inset 0 0 0 2px #d4b36b12}
+.inv-detail-art{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border:2px solid #a9a08b;border-radius:9px;background:#0b1b14;font-size:34px}
+.inv-detail-art.rarity-uncommon{border-color:#75a878}.inv-detail-art.rarity-rare{border-color:#72a9d6}.inv-detail-art.rarity-epic{border-color:#ad83d5}.inv-detail-art.rarity-legendary{border-color:#d8aa55}.inv-detail-art.rarity-mythical{border-color:#d4778d}
+.inv-detail-copy{min-width:0;flex:1}.inv-detail-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.inv-detail-top strong{font-size:13px;color:#ffe4a5}.inv-rarity-label{font-size:9px;white-space:nowrap}.rarity-text-common{color:#c7c1b0}.rarity-text-uncommon{color:#8bc48e}.rarity-text-rare{color:#83bce8}.rarity-text-epic{color:#c19be7}.rarity-text-legendary{color:#e8c16e}.rarity-text-mythical{color:#e78ca0}
+.inv-detail-copy p{margin:5px 0;color:#d0c19d;font-size:10px;line-height:1.45}.inv-detail-copy small{font-size:9px;color:#b9aa87}
+.inv-actions{display:flex;gap:6px;margin-top:8px}.inv-actions button{padding:6px 9px;border:1px solid #c6a564;border-radius:6px;background:linear-gradient(#d5b66d,#a77a3b);color:#241b10;font:bold 10px Georgia,serif}.inv-actions button.danger{border-color:#a86a60;background:linear-gradient(#814a40,#542d29);color:#ffe2d5}.inv-actions button:disabled{opacity:.35}
+.inv-legend{display:flex;flex-wrap:wrap;gap:6px 11px;margin-top:10px;padding-top:8px;border-top:1px solid #b4935440;color:#c8b98f;font-size:9px}
+.inv-legend span{display:flex;align-items:center;gap:4px}.rarity-swatch{display:inline-block;width:7px;height:7px;border-radius:50%;background:#bcb7a7}.rarity-swatch.common{background:#bcb7a7}
+@media(max-width:520px){.inv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.inv-slot{min-height:86px}.inv-grid-wrap{max-height:31vh}.inv-tools{align-items:stretch}.inv-capacity{width:100%}.inv-detail{align-items:flex-start}.inv-detail-art{width:52px;height:52px;flex-basis:52px;font-size:29px}.inv-detail-top{align-items:flex-start;flex-direction:column;gap:2px}}
