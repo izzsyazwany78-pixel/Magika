@@ -22,7 +22,8 @@ const artworkHotspots=[
  {name:"Kilang",x:.87,y:.39,desc:"Kawasan pemprosesan hasil dan barangan pekan."}
 ];
 function getArtworkRect(w,h){
- const scale=Math.min(w/mapArtwork.width,h/mapArtwork.height);
+ // Fill the entire game viewport. Crop only the excess edges, never leave side bars.
+ const scale=Math.max(w/mapArtwork.width,h/mapArtwork.height);
  const width=mapArtwork.width*scale,height=mapArtwork.height*scale;
  return {x:(w-width)/2,y:(h-height)/2,width,height};
 }
