@@ -14,7 +14,7 @@
   let state=load();
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
   function snapshot(){const m=months[state.month];const dayOfYear=state.month*28+state.day-1;return {...state,monthName:m.name,season:m.season,weekday:weekdays[dayOfYear%7],time:String(state.hour).padStart(2,"0")+":"+String(state.minute).padStart(2,"0"),dayOfYear:dayOfYear+1};}
-  function notify(){save();const s=snapshot();renderHud(s);listeners.forEach(fn=>{try{fn(s)}catch(e){}});}
+  function notify(){save();const s=snapshot();renderHud(s);listeners.forEach(fn=>{try{fn(s)}catch(e){}});window.MagikaJournal?.refresh?.();}
   function renderHud(s=snapshot()){
     const time=document.getElementById("world-time");
     if(time)time.textContent=s.time;
