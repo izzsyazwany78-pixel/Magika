@@ -33,7 +33,7 @@
         <button class="action gathering-start" id="gather-start" ${energy<data.energy?"disabled":""}>${data.verb}</button>
         <p class="gathering-hint">Hasil akan dimasukkan terus ke dalam Beg Simpanan.</p>
       </section>`;
-    modal.classList.remove("hidden");
+    modal.classList.remove("hidden");window.MagikaJournal?.visit?.(place);
     document.getElementById("gather-start").addEventListener("click",()=>{
       if(energy<data.energy)return;
       energy-=data.energy;
