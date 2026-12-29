@@ -319,3 +319,10 @@ body.game-started .game-shell{visibility:visible}
 .on-preview .on-figure-stage{min-height:320px}
 .on-art-error{color:#f4e4bf;text-align:center;padding:20px}
 @media(max-width:760px){.on-preview .on-figure-stage{min-height:250px}.on-character-art{max-height:300px}}
+
+
+/* Red unread counters on location markers */
+.building-button{position:absolute}
+.location-notification-badge{position:absolute;z-index:5;top:-10px;right:-8px;display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:2px solid #ffe8b1;border-radius:50px;background:radial-gradient(circle at 35% 25%,#ff7770,#b51220 72%);color:#fff!important;font:bold 12px/1 Arial,sans-serif!important;text-shadow:0 1px 2px #4a0000!important;box-shadow:0 2px 6px #000b,0 0 0 1px #6b1a12;pointer-events:none}
+.location-notification-badge[hidden]{display:none!important}
+.building-button.has-notification{filter:drop-shadow(0 0 5px #ff4a3d99)}
