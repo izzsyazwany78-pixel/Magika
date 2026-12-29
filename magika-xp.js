@@ -29,7 +29,7 @@
   if(!Number.isFinite(amount)||amount<=0)return false;
   const before=levelFromXP(state.xp);state.xp+=Math.floor(amount);save();render();
   const after=levelFromXP(state.xp);
-  if(after>before){const label=document.getElementById("player-level");if(label)label.classList.add("level-up");setTimeout(()=>label?.classList.remove("level-up"),1800);}
+  if(after>before){const label=document.getElementById("player-level");if(label)label.classList.add("level-up");setTimeout(()=>label?.classList.remove("level-up"),1800);if(before<5&&after>=5){window.dispatchEvent(new CustomEvent("magika:level-five"));}}
   return true;
  }
  function awardOnce(id,amount,reason="Penerokaan"){
