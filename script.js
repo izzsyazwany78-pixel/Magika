@@ -36,11 +36,24 @@ const places=[
 {name:"Balai Pekan",kind:"hall",x:-20,y:-245,desc:"Tempat penduduk berkumpul dan menerima pengumuman."}
 ];
 const npcs=[
-{name:"Mak Timah",x:300,y:65,desc:"Assalamualaikum, anakanda! Silakan singgah. Ada barang baharu tiba dari kota."},
-{name:"Pak Pandai",x:300,y:225,desc:"Hendak membaiki perkakas? Bawa kemari, biar hamba periksa."},
-{name:"Awang",x:-315,y:-45,desc:"Air sungai tenang hari ini. Elok benar untuk turun menjala."},
-{name:"Cik Suri",x:35,y:230,desc:"Singgahlah dahulu. Hamba baru sahaja mengangkat kuih dari dapur."}
+{name:"Mak Timah",x:300,y:65,artX:.15,artY:.49,desc:"Assalamualaikum, anakanda! Silakan singgah. Ada barang baharu tiba dari kota.",schedule:[{from:7,to:12,x:.15,y:.49},{from:12,to:14,x:.58,y:.43},{from:14,to:18,x:.15,y:.49},{from:18,to:24,x:.23,y:.62}]},
+{name:"Pak Pandai",x:300,y:225,artX:.27,artY:.57,desc:"Hendak membaiki perkakas? Bawa kemari, biar hamba periksa.",schedule:[{from:8,to:12,x:.27,y:.57},{from:12,to:13,x:.58,y:.43},{from:13,to:17,x:.27,y:.57},{from:17,to:24,x:.34,y:.22}]},
+{name:"Awang",x:-315,y:-45,artX:.10,artY:.73,desc:"Air sungai tenang hari ini. Elok benar untuk turun menjala.",schedule:[{from:5,to:11,x:.10,y:.73},{from:11,to:13,x:.58,y:.43},{from:13,to:17,x:.10,y:.73},{from:17,to:24,x:.42,y:.70}]},
+{name:"Cik Suri",x:35,y:230,artX:.72,artY:.56,desc:"Singgahlah dahulu. Hamba baru sahaja mengangkat kuih dari dapur.",schedule:[{from:6,to:14,x:.72,y:.56},{from:14,to:16,x:.58,y:.43},{from:16,to:20,x:.72,y:.56},{from:20,to:24,x:.82,y:.72}]}
 ];
+let gameMinutes=8*60, lastClockTick=Date.now();
+function currentGameHour(){return Math.floor(gameMinutes/60)%24}
+function updateNpcRoutines(){
+ const now=Date.now(),elapsed=Math.max(0,now-lastClockTick);lastClockTick=now;
+ gameMinutes=(gameMinutes+elapsed/1000)%1440;
+ for(const n of npcs){
+  const hour=currentGameHour(),slot=n.schedule.find(s=>hour>=s.from&&hour<s.to)||n.schedule[0];
+  const dx=slot.x-n.artX,dy=slot.y-n.artY,dist=Math.hypot(dx,dy),step=.00065;
+  if(dist>.002){const move=Math.min(dist,step);n.artX+=dx/dist*move;n.artY+=dy/dist*move}
+ }
+ const clock=document.getElementById("world-time");
+ if(clock){const h=currentGameHour(),m=Math.floor(gameMinutes%60);clock.textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")}
+}
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);draw()}
 function iso(x,y){return{x:(x-y)*.72,y:(x+y)*.38}}
 function polygon(points,fill,stroke=null,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
@@ -70,14 +83,24 @@ function drawHouse(o){const p=iso(o.x,o.y),s=o.kind==="hall"?1.12:1;ctx.save();c
 function drawStall(x,y){const p=iso(x,y);ellipse(p.x,p.y+8,24,8,"#40543a55");ctx.fillStyle="#79523a";ctx.fillRect(p.x-18,p.y-23,3,29);ctx.fillRect(p.x+15,p.y-23,3,29);polygon([{x:p.x-23,y:p.y-24},{x:p.x,y:p.y-38},{x:p.x+23,y:p.y-24}], "#a64f3e","#e4c47a",2);ctx.fillStyle="#e6cf9b";ctx.fillRect(p.x-20,p.y-23,40,5);ctx.fillStyle="#d8b66b";ellipse(p.x-9,p.y-11,4,4,"#d8b66b");ellipse(p.x+3,p.y-11,4,4,"#8caa61");ellipse(p.x+13,p.y-11,4,4,"#b56a4e")}
 function drawBridge(){const p1=iso(-100,-95),p2=iso(65,75);ctx.strokeStyle="#75553b";ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.strokeStyle="#d5b77d";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p1.x,p1.y-5);ctx.lineTo(p2.x,p2.y-5);ctx.stroke()}
 function drawNpc(n){const p=iso(n.x,n.y);ellipse(p.x,p.y+18,10,4,"#334c3766");ctx.fillStyle="#294c3c";ctx.fillRect(p.x-7,p.y+2,14,17);ctx.fillStyle="#d9ad73";ellipse(p.x,p.y-5,7,8,"#d9ad73");ctx.fillStyle="#3a2c25";ctx.beginPath();ctx.arc(p.x,p.y-8,7,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle="#f4e8c9";ctx.font="bold 11px Georgia";ctx.textAlign="center";ctx.shadowColor="#31543c";ctx.shadowBlur=4;ctx.fillText(n.name,p.x,p.y-19);ctx.shadowBlur=0}
+function drawArtworkNpc(n,w,h){
+ const x=(n.artX-.5)*w,y=(n.artY-.5)*h;
+ ctx.save();ctx.translate(x,y);ellipse(0,17,10,4,"#263d3266");
+ ctx.fillStyle="#294c3c";ctx.fillRect(-7,1,14,16);
+ ctx.fillStyle="#d9ad73";ellipse(0,-6,7,8,"#d9ad73");
+ ctx.fillStyle="#3a2c25";ctx.beginPath();ctx.arc(0,-9,7,Math.PI,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#fff4d7";ctx.font="bold 11px Georgia";ctx.textAlign="center";ctx.shadowColor="#244432";ctx.shadowBlur=4;ctx.fillText(n.name,0,-20);ctx.shadowBlur=0;ctx.restore()
+}
 function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
- if(artworkReady){ctx.save();ctx.translate(w/2+offsetX,h/2+offsetY);ctx.scale(zoom,zoom);drawArtwork(w,h);ctx.restore();return}
+ if(artworkReady){ctx.save();ctx.translate(w/2+offsetX,h/2+offsetY);ctx.scale(zoom,zoom);drawArtwork(w,h);npcs.forEach(n=>drawArtworkNpc(n,w,h));ctx.restore();return}
  ctx.save();ctx.translate(w/2+offsetX,h/2+offsetY);ctx.scale(zoom,zoom);drawGround(w,h);drawRiver();drawRoad();drawBridge();
  for(let i=0;i<30;i++)drawTree(-420+(i*137)%850,-330+((i*83)%650),.75+(i%3)*.12);
  places.forEach(drawHouse);drawStall(70,-15);drawStall(145,-30);drawStall(220,-10);
  npcs.forEach(drawNpc);ctx.restore()}
 function hitTest(clientX,clientY){const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;
- if(artworkReady){const x=(clientX-r.left-w/2-offsetX)/zoom+w/2,y=(clientY-r.top-h/2-offsetY)/zoom+h/2;let best=null,bestD=Infinity;for(const o of artworkHotspots){const dx=x-o.x*w,dy=y-o.y*h,d=dx*dx+dy*dy;if(d<bestD&&d<(Math.min(w,h)*.075)**2){best=o;bestD=d}}return best}
+ if(artworkReady){const x=(clientX-r.left-w/2-offsetX)/zoom+w/2,y=(clientY-r.top-h/2-offsetY)/zoom+h/2;
+  for(const n of npcs){const nx=n.artX*w,ny=n.artY*h;if(Math.abs(x-nx)<24&&Math.abs(y-ny)<32)return n}
+  let best=null,bestD=Infinity;for(const o of artworkHotspots){const dx=x-o.x*w,dy=y-o.y*h,d=dx*dx+dy*dy;if(d<bestD&&d<(Math.min(w,h)*.075)**2){best=o;bestD=d}}return best}
  let x=(clientX-r.left-w/2-offsetX)/zoom,y=(clientY-r.top-h/2-offsetY)/zoom;for(const o of [...npcs,...places]){let p=iso(o.x,o.y);if(Math.abs(x-p.x)<52&&Math.abs(y-p.y)<55)return o}return null}
 canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener("pointermove",e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){offsetX+=dx;offsetY+=dy;drag.x=e.clientX;drag.y=e.clientY;draw()}});
