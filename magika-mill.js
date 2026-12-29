@@ -59,7 +59,7 @@
     content.querySelector("#mill-start")?.addEventListener("click",start);
     content.querySelector("#mill-sell")?.addEventListener("click",sell);
     content.querySelectorAll("[data-batch]").forEach(b=>b.addEventListener("click",()=>{batches=Math.max(1,Math.min(Math.floor(count("padi")/INPUT_PER_BATCH),batches+Number(b.dataset.batch)));render()}));
-    modal.classList.remove("hidden");
+    modal.classList.remove("hidden");window.MagikaJournal?.visit?.("Kilang");
   }
   const previous=window.openPanel;
   window.openPanel=function(name,desc){if(name==="Kilang"){batches=Math.max(1,Math.min(5,Math.floor(count("padi")/INPUT_PER_BATCH)||1));message="";render();return;}if(typeof previous==="function")return previous(name,desc);};
