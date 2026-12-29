@@ -1,0 +1,12 @@
+.rest-panel,.rest-result{color:#354a39;text-align:center;padding:8px 4px 12px}
+.rest-emblem{width:66px;height:66px;margin:4px auto 12px;display:grid;place-items:center;border:1px solid #c9a86a;border-radius:50%;background:linear-gradient(145deg,#f7efd9,#e6d6ad);color:#80613a;font:38px Georgia,serif}
+.rest-panel h3,.rest-result h3{margin:6px 0 8px;color:#725337;font:700 21px Georgia,serif}
+.rest-panel p,.rest-result p{line-height:1.6;margin:8px auto 16px;max-width:440px}
+.rest-status{text-align:left;background:#f2ead5;border:1px solid #d8c69d;border-radius:10px;padding:12px;margin:14px 0}
+.rest-status span{font-size:13px}.rest-status strong{float:right;color:#315b43}
+.rest-track{height:9px;margin-top:9px;border-radius:20px;background:#d9d0b8;overflow:hidden}
+.rest-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#6e9b69,#315b43);transition:width .25s}
+.rest-date,.rest-result-date{font-size:13px;color:#78684b;margin:12px 0}
+.rest-panel .action,.rest-result .action{width:100%;margin:10px 0 8px}
+.rest-note{display:block;color:#82765e;font-size:11px;line-height:1.5;margin:8px auto;max-width:400px}
+.rest-energy-change{margin:14px 0;color:#315b43}
