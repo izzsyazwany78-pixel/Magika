@@ -262,3 +262,38 @@ body.game-started .game-shell{visibility:visible}
  .on-fields{grid-template-columns:1fr 1fr;gap:9px}
  .on-btn{padding:11px 16px}
 }
+
+/* MAGIKA onboarding refresh: storybook prologue, race selection and full-body creator */
+.onboarding-header{flex-wrap:wrap}
+.onboarding-content{min-height:300px}
+.onboarding:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 30%,#020b08a8 100%)}
+.onboarding-wrap{z-index:1}
+.onboarding-content{z-index:1}
+.on-audio{margin-left:auto;min-width:44px;border:1px solid #d7b46c;border-radius:50%;background:#132b21;color:#f3d58e;font-size:22px}
+.on-parchment{max-width:800px;margin:12px auto 0;padding:clamp(20px,4vw,42px);border:8px double #9b7844;border-radius:5px;background:radial-gradient(ellipse at center,#f5e4bd,#d9c18f);color:#46351f;box-shadow:inset 0 0 25px #80603b66,0 8px 22px #0008;font-size:clamp(14px,1.7vw,18px);line-height:1.85}
+.on-parchment p{margin:0 0 13px}
+.on-parchment .on-prologue-end{text-align:center;margin:22px 0 0;font-weight:bold;color:#725127}
+.on-race-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:20px}
+.on-race{min-height:150px;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.on-race small{font-size:11px;line-height:1.45}
+.on-race em{margin-top:auto;color:#e4c77f;font-size:10px;font-style:normal}
+.on-card-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #c9a35d;border-radius:50%;color:#f2d38d;font-size:23px;background:#13291f}
+.on-gender{min-height:180px;text-align:center;align-items:center;justify-content:center}
+.on-gender .on-card-mark{width:65px;height:65px;font-size:38px}
+.on-creator{grid-template-columns:minmax(220px,.85fr) minmax(0,1.4fr)}
+.on-preview{background:radial-gradient(ellipse at 50% 25%,#647451,#17291f 70%);min-height:420px}
+.on-figure-stage{width:100%;display:grid;place-items:center;min-height:340px}
+.on-full-figure{width:min(100%,245px);height:350px;overflow:visible;filter:drop-shadow(0 8px 9px #0007)}
+.on-fields{align-items:start}
+.on-swatches{display:flex;gap:8px;flex-wrap:wrap;padding:5px 0}
+.on-swatch{width:31px;height:31px;border-radius:50%;border:2px solid #bba16c;background:var(--swatch);box-shadow:0 2px 5px #0008}
+.on-swatch.selected{outline:2px solid #ffe6a4;outline-offset:3px}
+.on-race-note{grid-column:1/-1;padding:12px;border:1px solid #80683e;border-radius:9px;color:#e6d5ac;font-size:12px;line-height:1.5}
+.on-outfit-panel{align-self:center}
+.on-outfit-card{display:flex;gap:14px;align-items:center;padding:18px;border:1px solid #d4b36b;border-radius:12px;background:linear-gradient(145deg,#314331,#102119);color:#f4dfad}
+.on-outfit-card>span{font-size:34px;color:#f0d18a}
+.on-outfit-card b,.on-outfit-card small{display:block}
+.on-outfit-card small{margin-top:6px;color:#cbb98e;line-height:1.5}
+.on-summary{align-self:center}
+@media(max-width:760px){.on-race-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.on-creator{grid-template-columns:1fr}.on-preview{position:relative;min-height:0;grid-template-columns:120px 1fr;justify-items:center}.on-figure-stage{min-height:190px}.on-full-figure{height:190px;width:130px}.on-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.on-race-grid{gap:7px}.on-race{min-height:140px;padding:10px}.on-race small{font-size:10px}.on-choice-grid{gap:8px}.on-actions{gap:7px}.on-btn{padding:10px 12px;font-size:11px}}
