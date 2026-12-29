@@ -40,6 +40,7 @@
       const reward=data.reward();
       const added=window.MagikaInventory?.add(reward.id,reward.qty);
       if(!added){energy+=data.energy;return;}
+      window.MagikaXP?.award?.(5,"Mengutip sumber alam");
       updateEnergy();
       content.innerHTML=`
         <section class="gathering-result">
