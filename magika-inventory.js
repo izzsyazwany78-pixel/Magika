@@ -22,7 +22,7 @@
   let inventory = load();
   let activeCategory = "all";
   let searchTerm = "";
-  let selectedId = null;
+  let selectedIndex = null;
 
   function load(){
     try{
@@ -41,7 +41,7 @@
   function countAll(){return inventory.reduce((n,x)=>n+x.qty,0);}
   function stackCount(){return inventory.length;}
   function openBag(){
-    selectedId = null;
+    selectedIndex = null;
     activeCategory = "all";
     searchTerm = "";
     render();
@@ -60,7 +60,7 @@
     const host=document.getElementById("modal-content");
     if(!host)return;
     const visible=filtered();
-    const selected=selectedId?inventory.find(x=>x.id===selectedId):null;
+    const selected=selectedIndex!==null?inventory[selectedIndex]:null;
     const item=selected?itemFor(selected.id):null;
     host.innerHTML=`
       <section class="inventory-ui" aria-label="Beg Simpanan">
@@ -79,7 +79,7 @@
         <div class="inv-grid-wrap">
           ${visible.length?'<div class="inv-grid">'+visible.map(stack=>{
             const data=itemFor(stack.id);
-            return `<button type="button" class="inv-slot rarity-${data.rarity} ${selectedId===stack.id?"chosen":""}" data-item="${stack.id}" aria-label="${esc(data.name)}, jumlah ${stack.qty}">
+            return `<button type="button" class="inv-slot rarity-${data.rarity} ${selectedIndex===inventory.indexOf(stack)?"chosen":""}" data-stack-index="${inventory.indexOf(stack)}" aria-label="${esc(data.name)}, jumlah ${stack.qty}">
               <span class="inv-rarity-dot"></span><span class="inv-item-icon">${data.icon}</span>
               <span class="inv-item-name">${esc(data.name)}</span><span class="inv-item-qty">×${stack.qty}</span>
             </button>`;
@@ -93,7 +93,7 @@
     const input=document.getElementById("inv-search-input");
     input?.addEventListener("input",e=>{searchTerm=e.target.value;const pos=e.target.selectionStart;render();const next=document.getElementById("inv-search-input");next?.focus();next?.setSelectionRange(pos,pos);});
     host.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;selectedId=null;render()}));
-    host.querySelectorAll("[data-item]").forEach(btn=>btn.addEventListener("click",()=>{selectedId=btn.dataset.item;render()}));
+    host.querySelectorAll("[data-stack-index]").forEach(btn=>btn.addEventListener("click",()=>{selectedIndex=Number(btn.dataset.stackIndex);render()}));
     host.querySelectorAll("[data-inv-action]").forEach(btn=>btn.addEventListener("click",()=>act(btn.dataset.invAction)));
   }
   function detailMarkup(item,stack){
@@ -106,7 +106,7 @@
     </aside>`;
   }
   function act(action){
-    const stack=inventory.find(x=>x.id===selectedId);
+    const stack=selectedIndex!==null?inventory[selectedIndex]:null;
     if(!stack)return;
     if(action==="drop"){
       if(!confirm("Buang satu "+itemFor(stack.id).name+" daripada beg?"))return;
