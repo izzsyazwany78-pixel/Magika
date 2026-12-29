@@ -25,7 +25,7 @@ function drawArtwork(w,h){
  ctx.drawImage(mapArtwork,-w/2,-h/2,w,h);
 }
 
-let zoom=1,offsetX=0,offsetY=0,drag=null,selected=null;
+let zoom=1,offsetX=0,offsetY=0,selected=null;
 const places=[
 {name:"Rumah Permulaan",kind:"house",x:-205,y:100,desc:"Rumah kayu milikmu. Beberapa bahagian masih perlu dibaiki."},
 {name:"Pasar Purnama",kind:"market",x:115,y:-105,desc:"Pasar pekan yang menjual hasil tani dan keperluan harian."},
@@ -102,9 +102,17 @@ function hitTest(clientX,clientY){const r=canvas.getBoundingClientRect(),w=r.wid
   for(const n of npcs){const nx=n.artX*w,ny=n.artY*h;if(Math.abs(x-nx)<24&&Math.abs(y-ny)<32)return n}
   let best=null,bestD=Infinity;for(const o of artworkHotspots){const dx=x-o.x*w,dy=y-o.y*h,d=dx*dx+dy*dy;if(d<bestD&&d<(Math.min(w,h)*.075)**2){best=o;bestD=d}}return best}
  let x=(clientX-r.left-w/2-offsetX)/zoom,y=(clientY-r.top-h/2-offsetY)/zoom;for(const o of [...npcs,...places]){let p=iso(o.x,o.y);if(Math.abs(x-p.x)<52&&Math.abs(y-p.y)<55)return o}return null}
-canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener("pointermove",e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){offsetX+=dx;offsetY+=dy;drag.x=e.clientX;drag.y=e.clientY;draw()}});
-canvas.addEventListener("pointerup",e=>{if(drag&&!drag.moved){selected=hitTest(e.clientX,e.clientY);if(selected){document.getElementById("interaction-title").textContent=selected.name;document.getElementById("interaction-text").textContent=selected.desc;document.getElementById("interaction").classList.remove("hidden")}}drag=null});
+// MAGIKA uses tap-to-interact only: the world map is fixed and never draggable.
+canvas.addEventListener("pointerup",e=>{
+ if(e.target!==canvas)return;
+ e.preventDefault();
+ selected=hitTest(e.clientX,e.clientY);
+ if(selected){
+  document.getElementById("interaction-title").textContent=selected.name;
+  document.getElementById("interaction-text").textContent=selected.desc;
+  document.getElementById("interaction").classList.remove("hidden");
+ }
+});
 document.getElementById("zoom-in").onclick=()=>{zoom=Math.min(1.8,zoom+.15);draw()};document.getElementById("zoom-out").onclick=()=>{zoom=Math.max(.65,zoom-.15);draw()};document.getElementById("reset-view").onclick=()=>{zoom=1;offsetX=offsetY=0;draw()};
 document.getElementById("interaction-close").onclick=()=>document.getElementById("interaction").classList.add("hidden");
 document.getElementById("interaction-action").onclick=()=>{if(selected)openPanel(selected.name,selected.desc);document.getElementById("interaction").classList.add("hidden")};
