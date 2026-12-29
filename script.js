@@ -1,4 +1,30 @@
 const canvas=document.getElementById("world"),ctx=canvas.getContext("2d");
+
+// Illustrated map layer: upload the approved clean background to this exact path.
+const mapArtwork=new Image();
+mapArtwork.src="assets/pekan-seri-purnama.webp";
+let artworkReady=false;
+mapArtwork.onload=()=>{artworkReady=true;draw()};
+mapArtwork.onerror=()=>{artworkReady=false;draw()};
+
+// Hotspots are normalized to the artwork, so they remain aligned at every screen size.
+const artworkHotspots=[
+ {name:"Dewan Pekan",x:.34,y:.22,desc:"Balai pertemuan dan tempat pengumuman rasmi pekan."},
+ {name:"Kedai Runcit Mak Timah",x:.12,y:.48,desc:"Mak Timah menjual benih, makanan dan barang keperluan."},
+ {name:"Kedai Pak Pandai",x:.27,y:.57,desc:"Bengkel tukang besi. Pak Pandai menerima kerja membaiki perkakas."},
+ {name:"Klinik",x:.36,y:.48,desc:"Tempat mendapatkan rawatan dan memulihkan kesihatan."},
+ {name:"Pasar Seri Purnama",x:.58,y:.43,desc:"Pasar pekan yang menjual hasil tani, makanan dan barangan dari kota."},
+ {name:"Kedai Makan",x:.72,y:.56,desc:"Tempat penduduk menikmati hidangan dan minuman tempatan."},
+ {name:"Jeti",x:.10,y:.73,desc:"Tempat nelayan berlabuh dan membawa hasil tangkapan."},
+ {name:"Balai Pos",x:.42,y:.70,desc:"Tempat menerima kiriman dan khabar dari luar pekan."},
+ {name:"Rumah Pemain",x:.82,y:.72,desc:"Rumah kayu milikmu. Beberapa bahagian masih perlu dibaiki."},
+ {name:"Ladang",x:.68,y:.20,desc:"Kawasan tanaman dan hasil pertanian penduduk."},
+ {name:"Kilang",x:.87,y:.39,desc:"Kawasan pemprosesan hasil dan barangan pekan."}
+];
+function drawArtwork(w,h){
+ ctx.drawImage(mapArtwork,0,0,w,h);
+}
+
 let zoom=1,offsetX=0,offsetY=0,drag=null,selected=null;
 const places=[
 {name:"Rumah Permulaan",kind:"house",x:-205,y:100,desc:"Rumah kayu milikmu. Beberapa bahagian masih perlu dibaiki."},
@@ -44,12 +70,15 @@ function drawHouse(o){const p=iso(o.x,o.y),s=o.kind==="hall"?1.12:1;ctx.save();c
 function drawStall(x,y){const p=iso(x,y);ellipse(p.x,p.y+8,24,8,"#40543a55");ctx.fillStyle="#79523a";ctx.fillRect(p.x-18,p.y-23,3,29);ctx.fillRect(p.x+15,p.y-23,3,29);polygon([{x:p.x-23,y:p.y-24},{x:p.x,y:p.y-38},{x:p.x+23,y:p.y-24}], "#a64f3e","#e4c47a",2);ctx.fillStyle="#e6cf9b";ctx.fillRect(p.x-20,p.y-23,40,5);ctx.fillStyle="#d8b66b";ellipse(p.x-9,p.y-11,4,4,"#d8b66b");ellipse(p.x+3,p.y-11,4,4,"#8caa61");ellipse(p.x+13,p.y-11,4,4,"#b56a4e")}
 function drawBridge(){const p1=iso(-100,-95),p2=iso(65,75);ctx.strokeStyle="#75553b";ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.strokeStyle="#d5b77d";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p1.x,p1.y-5);ctx.lineTo(p2.x,p2.y-5);ctx.stroke()}
 function drawNpc(n){const p=iso(n.x,n.y);ellipse(p.x,p.y+18,10,4,"#334c3766");ctx.fillStyle="#294c3c";ctx.fillRect(p.x-7,p.y+2,14,17);ctx.fillStyle="#d9ad73";ellipse(p.x,p.y-5,7,8,"#d9ad73");ctx.fillStyle="#3a2c25";ctx.beginPath();ctx.arc(p.x,p.y-8,7,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle="#f4e8c9";ctx.font="bold 11px Georgia";ctx.textAlign="center";ctx.shadowColor="#31543c";ctx.shadowBlur=4;ctx.fillText(n.name,p.x,p.y-19);ctx.shadowBlur=0}
-function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2+offsetX,h/2+offsetY);ctx.scale(zoom,zoom);drawGround(w,h);drawRiver();drawRoad();drawBridge();
+function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
+ if(artworkReady){ctx.save();ctx.translate(w/2+offsetX,h/2+offsetY);ctx.scale(zoom,zoom);drawArtwork(w,h);ctx.restore();return}
+ ctx.save();ctx.translate(w/2+offsetX,h/2+offsetY);ctx.scale(zoom,zoom);drawGround(w,h);drawRiver();drawRoad();drawBridge();
  for(let i=0;i<30;i++)drawTree(-420+(i*137)%850,-330+((i*83)%650),.75+(i%3)*.12);
  places.forEach(drawHouse);drawStall(70,-15);drawStall(145,-30);drawStall(220,-10);
- npcs.forEach(drawNpc);
- ctx.restore()}
-function hitTest(clientX,clientY){const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;let x=(clientX-r.left-w/2-offsetX)/zoom,y=(clientY-r.top-h/2-offsetY)/zoom;for(const o of [...npcs,...places]){let p=iso(o.x,o.y);if(Math.abs(x-p.x)<52&&Math.abs(y-p.y)<55)return o}return null}
+ npcs.forEach(drawNpc);ctx.restore()}
+function hitTest(clientX,clientY){const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;
+ if(artworkReady){const x=(clientX-r.left-w/2-offsetX)/zoom+w/2,y=(clientY-r.top-h/2-offsetY)/zoom+h/2;let best=null,bestD=Infinity;for(const o of artworkHotspots){const dx=x-o.x*w,dy=y-o.y*h,d=dx*dx+dy*dy;if(d<bestD&&d<(Math.min(w,h)*.075)**2){best=o;bestD=d}}return best}
+ let x=(clientX-r.left-w/2-offsetX)/zoom,y=(clientY-r.top-h/2-offsetY)/zoom;for(const o of [...npcs,...places]){let p=iso(o.x,o.y);if(Math.abs(x-p.x)<52&&Math.abs(y-p.y)<55)return o}return null}
 canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener("pointermove",e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){offsetX+=dx;offsetY+=dy;drag.x=e.clientX;drag.y=e.clientY;draw()}});
 canvas.addEventListener("pointerup",e=>{if(drag&&!drag.moved){selected=hitTest(e.clientX,e.clientY);if(selected){document.getElementById("interaction-title").textContent=selected.name;document.getElementById("interaction-text").textContent=selected.desc;document.getElementById("interaction").classList.remove("hidden")}}drag=null});
