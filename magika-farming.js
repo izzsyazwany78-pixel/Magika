@@ -25,7 +25,7 @@
     }else if(p.days>=GROW_DAYS){
       const amount=3+Math.floor(Math.random()*3);
       inventory.add("padi",amount);
-      window.MagikaXP?.award?.(3,"Menuai padi");
+      window.MagikaXP?.award?.(3,"Menuai padi");window.MagikaJournal?.event?.("harvest");
       const bonus=Math.random()<.25?1:0;
       if(bonus)inventory.add("benih_padi",bonus);
       plots[i]=empty();save();
