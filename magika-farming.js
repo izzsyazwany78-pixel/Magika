@@ -34,7 +34,7 @@
     save();render();
   }
   function nextDay(){if(calendar){calendar.advanceDay();}else advanceCrops();}
-  function advanceCrops(){plots.forEach(p=>{if(p.crop&&p.watered&&p.days<GROW_DAYS){p.days++;p.watered=false;}});save();render();}
+  function advanceCrops(){plots.forEach((p,i)=>{const wasReady=p.crop&&p.days>=GROW_DAYS;if(p.crop&&p.watered&&p.days<GROW_DAYS){p.days++;p.watered=false;}if(!wasReady&&p.crop&&p.days>=GROW_DAYS)window.MagikaNotifications?.add?.("Ladang","crop-ready-"+i,"Padi sedia dituai · Petak "+(i+1));});save();render();}
   if(calendar)calendar.onChange(s=>{if(s.dayOfYear!==dayState.dayOfYear||s.year!==dayState.year){dayState=s;advanceCrops();}else{dayState=s;}});
   function showNotice(head,body){
     content.innerHTML=`<section class="farm-notice"><div>🌾</div><h3>${esc(head)}</h3><p>${esc(body)}</p><button type="button" class="action" id="farm-return">Kembali ke sawah</button></section>`;
