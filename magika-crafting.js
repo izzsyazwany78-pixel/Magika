@@ -46,8 +46,7 @@
       r.cost.forEach(([item,amount])=>inventory.add(item,amount));
       return;
     }
-    modalContent.innerHTML=`<section class="craft-success"><div>${r.icon}</div><h3>Berjaya dihasilkan!</h3><p>${esc(r.name)} ×${r.qty}</p><small>Barangan telah dimasukkan ke dalam Beg Simpanan.</small><button type="button" class="action" id="craft-again">Kembali ke bengkel</button></section>`;
-    document.getElementById("craft-again").addEventListener("click",()=>render());
+    render();
   }
   function openWorkshop(){
     selected="papan_kayu";
