@@ -44,7 +44,7 @@
   function catchFish(){
     const f=chooseFish(),amount=f.id==="keli"||f.id==="haruan"?1+Math.floor(Math.random()*2):1;
     if(!inventory.add(f.id,amount)){showMiss("Beg Simpanan tidak dapat menerima hasil tangkapan.");return;}
-    window.MagikaXP?.award?.(3,"Berjaya memancing");window.MagikaJournal?.event?.("fish");
+    window.MagikaXP?.award?.(3,"Berjaya memancing");window.MagikaJournal?.event?.("fish",amount);
     content.innerHTML=`<section class="fish-result"><div class="fish-catch-icon">${f.icon}</div><h3>✦ Berjaya memancing!</h3><p>${amount} × <b>${esc(f.name)}</b></p><span class="fish-rarity">${f.rarity}</span><small>Hasil tangkapan telah dimasukkan ke dalam Beg Simpanan.</small><button type="button" class="action" id="fish-again">Terus memancing</button><button type="button" class="fish-close" id="fish-finish">Selesai</button></section>`;
     document.getElementById("fish-again").addEventListener("click",openJeti);
     document.getElementById("fish-finish").addEventListener("click",()=>modal.classList.add("hidden"));
