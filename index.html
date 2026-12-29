@@ -23,7 +23,8 @@
   <link rel="stylesheet" href="tutorial.css?v=tutorial-1">
   <link rel="stylesheet" href="journal.css?v=journal-4">
   <link rel="stylesheet" href="world-map.css?v=world-1">
-  <link rel="stylesheet" href="skills.css?v=skills-fix-3">\n  <link rel="stylesheet" href="business.css?v=business-2">
+  <link rel="stylesheet" href="skills.css?v=skills-fix-3">
+  <link rel="stylesheet" href="business.css?v=business-2">
 </head>
 <body>
   <section class="onboarding" id="onboarding" aria-live="polite">
@@ -100,7 +101,8 @@
   <script src="magika-rest.js?v=rest-1"></script>
   <script src="magika-farming.js?v=journal-1"></script>
   <script src="magika-mill.js?v=xp-1"></script>
-  <script src="script.js?v=skills-fix-2"></script>\n  <script src="magika-business.js?v=business-2"></script>
+  <script src="script.js?v=skills-fix-2"></script>
+  <script src="magika-business.js?v=business-2"></script>
   <script>
     (()=>{const skillButton=document.querySelector('[data-panel="Kemahiran"]');if(skillButton){skillButton.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();if(window.MagikaSkills&&typeof window.MagikaSkills.open==="function"){window.MagikaSkills.open()}else{const modal=document.getElementById("modal");const title=document.getElementById("modal-title");const content=document.getElementById("modal-content");if(title)title.textContent="Kemahiran";if(content)content.innerHTML="<p>Modul kemahiran belum berjaya dimuatkan. Sila muat semula halaman.</p>";if(modal)modal.classList.remove("hidden")}},true)}})();
     (()=>{const card=document.getElementById("quest-card"),toggle=document.getElementById("journal-toggle");if(!card||!toggle)return;toggle.addEventListener("click",()=>{const closed=card.classList.toggle("journal-hidden");toggle.setAttribute("aria-expanded",String(!closed));toggle.textContent=closed?"✦ Misi":"Tutup misi";toggle.classList.toggle("is-closed",closed);});})();
