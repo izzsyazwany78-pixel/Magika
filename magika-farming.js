@@ -3,7 +3,7 @@
   if(!inventory)return;
   const KEY="magika.farming.plots.v1",PLOT_COUNT=6,GROW_DAYS=3;
   const empty=()=>({crop:null,days:0,watered:false});
-  let plots=loadPlots(),calendar=window.MagikaCalendar,dayState=calendar?.get()||{day:1,monthName:"Cempaka",year:1,dayOfYear:1};
+  let plots=loadPlots(),calendar=window.MagikaCalendar,dayState=calendar?.get()||{day:1,monthName:"Cempaka",year:1,dayOfYear:1};plots.forEach((p,i)=>{if(p.crop&&p.days>=GROW_DAYS)window.MagikaNotifications?.add?.("Ladang","crop-ready-"+i,"Padi sedia dituai · Petak "+(i+1));});
   function loadPlots(){try{const x=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(x))return Array.from({length:PLOT_COUNT},(_,i)=>({...empty(),...(x[i]||{})}));}catch(e){}return Array.from({length:PLOT_COUNT},empty);}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(plots));}catch(e){}}
   function seedCount(){return inventory.getItems().filter(x=>x.id==="benih_padi").reduce((n,x)=>n+x.qty,0);}
@@ -40,7 +40,7 @@
     content.innerHTML=`<section class="farm-notice"><div>🌾</div><h3>${esc(head)}</h3><p>${esc(body)}</p><button type="button" class="action" id="farm-return">Kembali ke sawah</button></section>`;
     document.getElementById("farm-return").addEventListener("click",render);
   }
-  function openFarm(){title.textContent="Ladang Seri Purnama";render();modal.classList.remove("hidden");}
+  function openFarm(){window.MagikaNotifications?.markSeen?.("Ladang");title.textContent="Ladang Seri Purnama";render();modal.classList.remove("hidden");}
   document.getElementById("interaction-action").addEventListener("click",e=>{
     if(document.getElementById("interaction-title")?.textContent?.trim()!=="Ladang")return;
     e.preventDefault();e.stopImmediatePropagation();openFarm();
