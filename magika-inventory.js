@@ -23,6 +23,10 @@
     papan_kayu:{name:"Papan Kayu",category:"materials",rarity:"common",icon:"🪚",description:"Kayu yang telah dipotong dan diratakan untuk kerja pertukangan."},
     tali_serat:{name:"Tali Serat",category:"materials",rarity:"uncommon",icon:"🪢",description:"Tali yang dianyam daripada serat tumbuhan."},
     ubat_herba:{name:"Ubat Herba",category:"food",rarity:"uncommon",icon:"🧪",description:"Ramuan ringkas daripada herba dan bunga cempaka."},
+    ramuan_tenaga:{name:"Ramuan Tenaga",category:"misc",rarity:"uncommon",icon:"🧪",description:"Ramuan untuk memulihkan tenaga pengembara."},
+    tonik_kesihatan:{name:"Tonik Kesihatan",category:"misc",rarity:"rare",icon:"⚗️",description:"Tonik yang memulihkan sebahagian besar HP."},
+    air_penguat:{name:"Air Penguat",category:"misc",rarity:"rare",icon:"🧴",description:"Minuman ramuan untuk mengembalikan tenaga."},
+    ramuan_adiwira:{name:"Ramuan Adiwira",category:"misc",rarity:"epic",icon:"⚗️",description:"Ramuan mujarab yang memulihkan HP sepenuhnya."},
     joran_asas:{name:"Joran Asas",category:"tools",rarity:"common",icon:"🎣",description:"Joran ringkas untuk membantu aktiviti memancing."},
     tukul_batu:{name:"Tukul Batu",category:"tools",rarity:"common",icon:"🔨",description:"Perkakas asas untuk kerja membentuk dan membaiki."},
     herba:{name:"Herba Hutan",category:"materials",rarity:"common",icon:"🌿",description:"Daun dan tumbuhan ubatan yang tumbuh liar di kawasan rimba."},
@@ -122,13 +126,14 @@
       <div class="inv-detail-art rarity-${item.rarity}"><span>${item.icon}</span></div>
       <div class="inv-detail-copy"><div class="inv-detail-top"><strong>${esc(item.name)}</strong><span class="inv-rarity-label rarity-text-${item.rarity}">${rarityNames[item.rarity]}</span></div>
         <p>${esc(item.description)}</p><small>Jumlah dimiliki: <b>×${stack.qty}</b></small>
-        <div class="inv-actions"><button type="button" data-inv-action="split" ${stack.qty<2?"disabled":""}>Asingkan</button><button type="button" class="danger" data-inv-action="drop">Buang 1</button></div>
+        <div class="inv-actions">${["ubat_herba","ramuan_tenaga","tonik_kesihatan","air_penguat","ramuan_adiwira"].includes(stack.id)?'<button type="button" data-inv-action="use">Gunakan</button>':""}<button type="button" data-inv-action="split" ${stack.qty<2?"disabled":""}>Asingkan</button><button type="button" class="danger" data-inv-action="drop">Buang 1</button></div>
       </div>
     </aside>`;
   }
   function act(action){
     const stack=selectedIndex!==null?inventory[selectedIndex]:null;
     if(!stack)return;
+    if(action==="use"){const result=window.MagikaHealth?.consume?.(stack.id);if(result?.ok){save();render();return;}alert(result?.message||"Barangan ini tidak boleh digunakan sekarang.");return;}
     if(action==="drop"){
       if(!confirm("Buang satu "+itemFor(stack.id).name+" daripada beg?"))return;
       stack.qty-=1;
