@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="post-office.css?v=post-6">
   <link rel="stylesheet" href="mill.css?v=mill-1">
   <link rel="stylesheet" href="tutorial.css?v=tutorial-1">
-  <link rel="stylesheet" href="journal.css?v=journal-2">
+  <link rel="stylesheet" href="journal.css?v=journal-3">
 </head>
 <body>
   <section class="onboarding" id="onboarding" aria-live="polite">
@@ -57,7 +57,7 @@
       </div>
       <div class="location-label"><small>KERAJAAN SERI MAHKOTA</small><strong>Pekan Seri Purnama</strong></div>
       <div class="map-controls"><button id="zoom-out" aria-label="Zum keluar">−</button><button id="zoom-in" aria-label="Zum masuk">+</button><button id="reset-view" aria-label="Tetapkan paparan">⌖</button></div>
-      <button class="journal-toggle" id="journal-toggle" type="button" aria-controls="quest-card" aria-expanded="true">Tutup jurnal</button><div class="quest-card" id="quest-card"><small>✦ MISI UTAMA</small><strong>Kehidupan Baharu</strong><p>Terokai pekan dan kenali penduduknya.</p><button data-panel="Jurnal">Lihat jurnal</button></div>
+      <button class="journal-toggle" id="journal-toggle" type="button" aria-controls="quest-card" aria-expanded="true">Tutup misi</button><div class="quest-card" id="quest-card"></div>
       <div class="hint">Sentuh bangunan atau penduduk untuk berinteraksi.</div>
       <div class="interaction-card hidden" id="interaction"><button class="close" id="interaction-close">×</button><small>LOKASI / PENDUDUK</small><strong id="interaction-title"></strong><p id="interaction-text"></p><button id="interaction-action">Berinteraksi</button></div>
     </section>
@@ -75,7 +75,7 @@
     </footer>
   </main>
   <div class="modal hidden" id="modal" role="dialog" aria-modal="true"><section class="modal-panel"><button class="close" id="modal-close">×</button><div class="modal-kicker">MAGIKA · SERI MAHKOTA</div><h2 id="modal-title"></h2><div id="modal-content"></div></section></div>
-  <script src="magika-journal.js?v=journal-2"></script>
+  <script src="magika-journal.js?v=journal-3"></script>
   <script src="magika-tutorial.js?v=tutorial-2"></script>
   <script src="magika-onboarding.js?v=onboarding-4"></script>
   <script src="magika-xp.js?v=xp-1"></script>
@@ -97,7 +97,7 @@
   <script src="magika-farming.js?v=journal-1"></script>
   <script src="magika-mill.js?v=xp-1"></script>
   <script>
-    (()=>{const card=document.getElementById("quest-card"),toggle=document.getElementById("journal-toggle");if(!card||!toggle)return;toggle.addEventListener("click",()=>{const closed=card.classList.toggle("journal-hidden");toggle.setAttribute("aria-expanded",String(!closed));toggle.textContent=closed?"✦ Jurnal":"Tutup jurnal";toggle.classList.toggle("is-closed",closed);});})();
+    (()=>{const card=document.getElementById("quest-card"),toggle=document.getElementById("journal-toggle");if(!card||!toggle)return;toggle.addEventListener("click",()=>{const closed=card.classList.toggle("journal-hidden");toggle.setAttribute("aria-expanded",String(!closed));toggle.textContent=closed?"✦ Misi":"Tutup misi";toggle.classList.toggle("is-closed",closed);});})();
   </script>
 </body>
 </html>
