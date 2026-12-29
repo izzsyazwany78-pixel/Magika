@@ -14,13 +14,6 @@
       reward:()=>({id:"padi",qty:2+Math.floor(Math.random()*3)}),
       energy:10
     },
-    "Jeti":{
-      heading:"Menangkap Ikan",
-      intro:"Air sungai tenang. Cuba nasibmu di jeti.",
-      verb:"Mula memancing",
-      reward:()=>({id:"keli",qty:1+Math.floor(Math.random()*2)}),
-      energy:12
-    },
     "Hutan Rimba":{
       heading:"Mencari Hasil Rimba",
       intro:"Di celah pepohon, terdapat herba dan kayu yang boleh dikutip.",
