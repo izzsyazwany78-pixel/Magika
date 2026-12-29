@@ -22,7 +22,7 @@ const artworkHotspots=[
  {name:"Kilang",x:.87,y:.39,desc:"Kawasan pemprosesan hasil dan barangan pekan."}
 ];
 function drawArtwork(w,h){
- ctx.drawImage(mapArtwork,0,0,w,h);
+ ctx.drawImage(mapArtwork,-w/2,-h/2,w,h);
 }
 
 let zoom=1,offsetX=0,offsetY=0,drag=null,selected=null;
