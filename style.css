@@ -297,3 +297,5 @@ body.game-started .game-shell{visibility:visible}
 .on-summary{align-self:center}
 @media(max-width:760px){.on-race-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.on-creator{grid-template-columns:1fr}.on-preview{position:relative;min-height:0;grid-template-columns:120px 1fr;justify-items:center}.on-figure-stage{min-height:190px}.on-full-figure{height:190px;width:130px}.on-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.on-race-grid{gap:7px}.on-race{min-height:140px;padding:10px}.on-race small{font-size:10px}.on-choice-grid{gap:8px}.on-actions{gap:7px}.on-btn{padding:10px 12px;font-size:11px}}
+
+.on-audio-global{position:absolute;right:clamp(18px,3vw,34px);top:clamp(18px,3vw,30px);z-index:4;width:42px;height:42px;border:1px solid #d7b46c;border-radius:50%;background:#132b21;color:#f3d58e;font-size:21px;box-shadow:0 3px 12px #0007}
