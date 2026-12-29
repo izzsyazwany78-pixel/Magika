@@ -53,7 +53,7 @@
     selected="papan_kayu";
     modalTitle.textContent="Bengkel Pak Pandai";
     render();
-    modal.classList.remove("hidden");
+    modal.classList.remove("hidden");window.MagikaJournal?.visit?.("Kedai Tukang");
   }
   const interactionAction=document.getElementById("interaction-action");
   interactionAction.addEventListener("click",e=>{
