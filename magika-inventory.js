@@ -92,7 +92,7 @@
       </section>`;
     const input=document.getElementById("inv-search-input");
     input?.addEventListener("input",e=>{searchTerm=e.target.value;const pos=e.target.selectionStart;render();const next=document.getElementById("inv-search-input");next?.focus();next?.setSelectionRange(pos,pos);});
-    host.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;selectedId=null;render()}));
+    host.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;selectedIndex=null;render()}));
     host.querySelectorAll("[data-stack-index]").forEach(btn=>btn.addEventListener("click",()=>{selectedIndex=Number(btn.dataset.stackIndex);render()}));
     host.querySelectorAll("[data-inv-action]").forEach(btn=>btn.addEventListener("click",()=>act(btn.dataset.invAction)));
   }
@@ -111,7 +111,7 @@
     if(action==="drop"){
       if(!confirm("Buang satu "+itemFor(stack.id).name+" daripada beg?"))return;
       stack.qty-=1;
-      if(stack.qty<=0){inventory=inventory.filter(x=>x.id!==stack.id);selectedId=null;}
+      if(stack.qty<=0){inventory.splice(selectedIndex,1);selectedIndex=null;}
     }else if(action==="split"){
       const amount=Number(prompt("Berapa banyak hendak diasingkan? (1 hingga "+(stack.qty-1)+")","1"));
       if(!Number.isInteger(amount)||amount<1||amount>=stack.qty)return;
