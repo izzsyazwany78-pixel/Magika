@@ -10,6 +10,7 @@
   };
   const catalog = {
     padi:{name:"Padi",category:"farming",rarity:"common",icon:"🌾",description:"Hasil tanaman padi dari sawah Pekan Seri Purnama."},
+    beras:{name:"Beras",category:"farming",rarity:"common",icon:"🍚",description:"Padi yang telah dibersihkan dan diproses di Kilang Beras Seri Purnama."},
     benih_padi:{name:"Benih Padi",category:"farming",rarity:"common",icon:"🌱",description:"Benih pilihan untuk ditanam di petak sawah."},
     kayu:{name:"Kayu",category:"materials",rarity:"common",icon:"🪵",description:"Bahan asas untuk membina dan menghasilkan pelbagai barangan."},
     cempaka:{name:"Bunga Cempaka",category:"materials",rarity:"uncommon",icon:"🌼",description:"Bunga harum yang tumbuh di sekitar pekan. Digunakan dalam ramuan dan hasil kraftangan."},
