@@ -336,3 +336,11 @@ body.game-started .game-shell{visibility:visible}
 .player-xp-value{font:9px Arial,sans-serif;color:#e8d8ad;white-space:nowrap}
 #player-level.level-up{color:#ffe49b;text-shadow:0 0 8px #e5bd60}
 @media(max-width:600px){.player-xp{max-width:135px}.player-xp-value{font-size:8px}}
+
+/* Toggleable left-side journal quest panel */
+.quest-card{transition:opacity .18s ease,transform .22s ease}
+.quest-card.journal-hidden{display:none!important}
+.journal-toggle{position:absolute;z-index:4;left:10px;top:22%;padding:7px 11px;border:2px solid var(--gold);border-radius:8px;background:linear-gradient(180deg,#27342c,#07120f);box-shadow:inset 0 0 0 2px #6f5428,0 3px 9px #0009;color:#f4d58e;font:bold 11px Georgia,serif;cursor:pointer}
+.journal-toggle:not(.is-closed){left:calc(10px + min(205px,19vw) - 72px);top:calc(22% + 7px);padding:4px 7px;font-size:9px}
+.journal-toggle:focus-visible{outline:2px solid #fff0b7;outline-offset:3px}
+@media(max-width:600px){.journal-toggle{font-size:10px;padding:6px 8px}.journal-toggle:not(.is-closed){left:calc(10px + min(205px,19vw) - 65px)}}
