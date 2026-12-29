@@ -126,7 +126,6 @@
     if(title==="Beg Simpanan" || title==="Beg"){openBag();return;}
     if(typeof originalOpenPanel==="function")return originalOpenPanel(title,desc);
   };
-  document.querySelectorAll('[data-panel="Beg Simpanan"]').forEach(button=>button.addEventListener("click",e=>{e.preventDefault();openBag()}));
   window.MagikaInventory={open:openBag,getItems:()=>inventory.map(x=>({...x})),add:(id,qty=1)=>{
     if(!catalog[id]||!Number.isInteger(qty)||qty<1)return false;
     const existing=inventory.find(x=>x.id===id);
