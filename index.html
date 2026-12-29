@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#102b24">
+  <title>MAGIKA — Seri Mahkota</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="top-hud">
+      <div class="identity"><div class="crest">✿</div><div><strong id="player-name">Pengembara</strong><small>Tahap 1 · Pengembara Baharu</small></div></div>
+      <div class="world-status"><b>PEKAN SERI PURNAMA</b><span>1 Cempaka · Isnin</span><span>Musim Bunga · Cerah</span></div>
+      <div class="wallet"><span class="coin">S</span><strong id="coins">250</strong></div>
+      <button class="hud-button" data-panel="Tetapan" aria-label="Tetapan">⚙</button>
+    </header>
+    <section class="world-frame">
+      <canvas id="world" aria-label="Peta isometrik Pekan Seri Purnama"></canvas>
+      <div class="location-label"><small>KERAJAAN SERI MAHKOTA</small><strong>Pekan Seri Purnama</strong></div>
+      <div class="map-controls"><button id="zoom-out" aria-label="Zum keluar">−</button><button id="zoom-in" aria-label="Zum masuk">+</button><button id="reset-view" aria-label="Tetapkan paparan">⌖</button></div>
+      <div class="quest-card"><small>✦ MISI UTAMA</small><strong>Kehidupan Baharu</strong><p>Terokai pekan dan kenali penduduknya.</p><button data-panel="Jurnal">Lihat jurnal</button></div>
+      <div class="hint">Sentuh bangunan atau penduduk untuk berinteraksi.</div>
+      <div class="interaction-card hidden" id="interaction"><button class="close" id="interaction-close">×</button><small>LOKASI / PENDUDUK</small><strong id="interaction-title"></strong><p id="interaction-text"></p><button id="interaction-action">Berinteraksi</button></div>
+    </section>
+    <footer class="bottom-hud">
+      <div class="vitals"><div><span>❤ HP</span><div class="meter"><i class="hp"></i></div></div><div><span>✧ Tenaga</span><div class="meter"><i class="energy"></i></div></div></div>
+      <nav class="main-menu">
+        <button data-panel="Beg Simpanan"><b>▤</b><span>Beg</span></button>
+        <button data-panel="Kemahiran"><b>✧</b><span>Kemahiran</span></button>
+        <button data-panel="Jurnal"><b>▧</b><span>Jurnal</span></button>
+        <button data-panel="Peta"><b>⌖</b><span>Peta</span></button>
+        <button data-panel="Rumah"><b>⌂</b><span>Rumah</span></button>
+        <button data-panel="Perniagaan"><b>♜</b><span>Perniagaan</span></button>
+        <button data-panel="Profil"><b>♙</b><span>Profil</span></button>
+      </nav>
+    </footer>
+  </main>
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true"><section class="modal-panel"><button class="close" id="modal-close">×</button><div class="modal-kicker">MAGIKA · SERI MAHKOTA</div><h2 id="modal-title"></h2><div id="modal-content"></div></section></div>
+  <script src="script.js"></script>
+</body>
+</html>
