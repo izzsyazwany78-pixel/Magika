@@ -46,7 +46,7 @@
       r.cost.forEach(([item,amount])=>inventory.add(item,amount));
       return;
     }
-    window.MagikaXP?.award?.(3,"Menghasilkan "+r.name);window.MagikaJournal?.event?.("craft");
+    window.MagikaXP?.award?.(3,"Menghasilkan "+r.name);window.MagikaSkills?.award?.("woodworking",5);window.MagikaJournal?.event?.("craft");
     render();
   }
   function openWorkshop(){
