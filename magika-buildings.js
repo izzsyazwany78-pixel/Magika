@@ -137,6 +137,7 @@ function finishScreenPointer(e){
   selected=hitTest(e.clientX,e.clientY);
   if(selected){
    document.getElementById("interaction-title").textContent=selected.name;
+   window.MagikaXP?.awardOnce?.("location:"+selected.name,5,"Meneroka lokasi");
    document.getElementById("interaction-text").textContent=selected.desc;
    document.getElementById("interaction").classList.remove("hidden");
   }
@@ -149,6 +150,7 @@ canvas.addEventListener("pointercancel",e=>{if(screenPointer===e.pointerId)scree
 document.querySelectorAll(".building-button").forEach(button=>button.addEventListener("click",()=>{
  selected={name:button.dataset.building,desc:button.dataset.desc};
  document.getElementById("interaction-title").textContent=selected.name;
+ window.MagikaXP?.awardOnce?.("location:"+selected.name,5,"Meneroka lokasi");
  document.getElementById("interaction-text").textContent=selected.desc;
  document.getElementById("interaction").classList.remove("hidden");
 }));
