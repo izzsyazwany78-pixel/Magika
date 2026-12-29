@@ -107,5 +107,26 @@
     (()=>{const skillButton=document.querySelector('[data-panel="Kemahiran"]');if(skillButton){skillButton.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();if(window.MagikaSkills&&typeof window.MagikaSkills.open==="function"){window.MagikaSkills.open()}else{const modal=document.getElementById("modal");const title=document.getElementById("modal-title");const content=document.getElementById("modal-content");if(title)title.textContent="Kemahiran";if(content)content.innerHTML="<p>Modul kemahiran belum berjaya dimuatkan. Sila muat semula halaman.</p>";if(modal)modal.classList.remove("hidden")}},true)}})();
     (()=>{const card=document.getElementById("quest-card"),toggle=document.getElementById("journal-toggle");if(!card||!toggle)return;toggle.addEventListener("click",()=>{const closed=card.classList.toggle("journal-hidden");toggle.setAttribute("aria-expanded",String(!closed));toggle.textContent=closed?"✦ Misi":"Tutup misi";toggle.classList.toggle("is-closed",closed);});})();
   </script>
+  <script>
+    // Preserve modal and nested-list scroll positions when a tab re-renders its contents.
+    (() => {
+      const selectors = [".modal-panel", "#modal-content .market-list", "#modal-content .business-list", "#modal-content .wallet-history", "#modal-content .inv-grid-wrap"];
+      document.addEventListener("click", () => {
+        const saved = selectors.flatMap(selector =>
+          Array.from(document.querySelectorAll(selector)).map((node, index) => ({
+            selector, index, top: node.scrollTop, left: node.scrollLeft
+          }))
+        );
+        const pageY = window.scrollY;
+        requestAnimationFrame(() => {
+          saved.forEach(item => {
+            const node = document.querySelectorAll(item.selector)[item.index];
+            if (node) { node.scrollTop = item.top; node.scrollLeft = item.left; }
+          });
+          if (Math.abs(window.scrollY - pageY) > 1) window.scrollTo(window.scrollX, pageY);
+        });
+      }, true);
+    })();
+  </script>
 </body>
 </html>
