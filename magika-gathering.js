@@ -15,10 +15,10 @@
       energy:10
     },
     "Hutan Rimba":{
-      heading:"Mencari Hasil Rimba",
-      intro:"Di celah pepohon, terdapat herba dan kayu yang boleh dikutip.",
-      verb:"Meredah rimba",
-      reward:()=>{const roll=Math.random();return roll<.4?({id:"herba",qty:1+Math.floor(Math.random()*2)}):roll<.8?({id:"kayu",qty:1+Math.floor(Math.random()*2)}):({id:"batu",qty:1+Math.floor(Math.random()*2)})},
+      heading:"Mengutip Herba Hutan",
+      intro:"Cari rumpun herba yang tumbuh di bawah teduhan pepohon. Kutipan kali ini menghasilkan dua ikat herba.",
+      verb:"Kutip herba",
+      reward:()=>({id:"herba",qty:2}),
       energy:8
     }
   };
