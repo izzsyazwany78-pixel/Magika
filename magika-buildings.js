@@ -105,17 +105,46 @@ function hitTest(clientX,clientY){const r=canvas.getBoundingClientRect(),w=r.wid
   return best
  }
  let x=(clientX-r.left-w/2-offsetX)/zoom,y=(clientY-r.top-h/2-offsetY)/zoom;for(const o of [...npcs,...places]){let p=iso(o.x,o.y);if(Math.abs(x-p.x)<52&&Math.abs(y-p.y)<55)return o}return null}
-// MAGIKA uses tap-to-interact only: the world map is fixed and never draggable.
-canvas.addEventListener("pointerup",e=>{
+// Drag the SCREEN viewport to pan the artwork and its location markers together.
+// The artwork itself is not independently draggable.
+let screenPointer=null,screenDragged=false;
+const dragStart={x:0,y:0,offsetX:0,offsetY:0};
+const clampPan=()=>{
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ const maxX=Math.max(0,(w*(zoom-1))/2),maxY=Math.max(0,(h*(zoom-1))/2);
+ offsetX=Math.max(-maxX,Math.min(maxX,offsetX));
+ offsetY=Math.max(-maxY,Math.min(maxY,offsetY));
+};
+canvas.style.touchAction="none";
+canvas.addEventListener("pointerdown",e=>{
  if(e.target!==canvas)return;
- e.preventDefault();
- selected=hitTest(e.clientX,e.clientY);
- if(selected){
-  document.getElementById("interaction-title").textContent=selected.name;
-  document.getElementById("interaction-text").textContent=selected.desc;
-  document.getElementById("interaction").classList.remove("hidden");
- }
+ screenPointer=e.pointerId;screenDragged=false;
+ dragStart.x=e.clientX;dragStart.y=e.clientY;
+ dragStart.offsetX=offsetX;dragStart.offsetY=offsetY;
+ canvas.setPointerCapture(e.pointerId);
 });
+canvas.addEventListener("pointermove",e=>{
+ if(screenPointer!==e.pointerId)return;
+ const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;
+ if(!screenDragged&&Math.hypot(dx,dy)>5)screenDragged=true;
+ if(!screenDragged)return;
+ offsetX=dragStart.offsetX+dx;offsetY=dragStart.offsetY+dy;
+ clampPan();draw();
+});
+function finishScreenPointer(e){
+ if(screenPointer!==e.pointerId)return;
+ if(!screenDragged){
+  selected=hitTest(e.clientX,e.clientY);
+  if(selected){
+   document.getElementById("interaction-title").textContent=selected.name;
+   document.getElementById("interaction-text").textContent=selected.desc;
+   document.getElementById("interaction").classList.remove("hidden");
+  }
+ }
+ screenPointer=null;
+}
+canvas.addEventListener("pointerup",finishScreenPointer);
+canvas.addEventListener("pointercancel",e=>{if(screenPointer===e.pointerId)screenPointer=null;});
 
 document.querySelectorAll(".building-button").forEach(button=>button.addEventListener("click",()=>{
  selected={name:button.dataset.building,desc:button.dataset.desc};
@@ -123,7 +152,7 @@ document.querySelectorAll(".building-button").forEach(button=>button.addEventLis
  document.getElementById("interaction-text").textContent=selected.desc;
  document.getElementById("interaction").classList.remove("hidden");
 }));
-document.getElementById("zoom-in").onclick=()=>{zoom=Math.min(1.8,zoom+.15);draw()};document.getElementById("zoom-out").onclick=()=>{zoom=Math.max(.65,zoom-.15);draw()};document.getElementById("reset-view").onclick=()=>{zoom=1;offsetX=offsetY=0;draw()};
+document.getElementById("zoom-in").onclick=()=>{zoom=Math.min(2.4,zoom+.15);clampPan();draw()};document.getElementById("zoom-out").onclick=()=>{zoom=Math.max(.65,zoom-.15);clampPan();draw()};document.getElementById("reset-view").onclick=()=>{zoom=1;offsetX=offsetY=0;draw()};
 document.getElementById("interaction-close").onclick=()=>document.getElementById("interaction").classList.add("hidden");
 document.getElementById("interaction-action").onclick=()=>{if(selected)openPanel(selected.name,selected.desc);document.getElementById("interaction").classList.add("hidden")};
 const modal=document.getElementById("modal");
