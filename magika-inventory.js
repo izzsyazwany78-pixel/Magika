@@ -13,7 +13,9 @@
     kayu:{name:"Kayu",category:"materials",rarity:"common",icon:"🪵",description:"Bahan asas untuk membina dan menghasilkan pelbagai barangan."},
     cempaka:{name:"Bunga Cempaka",category:"materials",rarity:"uncommon",icon:"🌼",description:"Bunga harum yang tumbuh di sekitar pekan. Digunakan dalam ramuan dan hasil kraftangan."},
     keli:{name:"Ikan Keli",category:"fish",rarity:"common",icon:"🐟",description:"Ikan air tawar yang diperoleh daripada sungai dan jeti."},
-    bijih:{name:"Bijih Besi",category:"materials",rarity:"uncommon",icon:"⛏️",description:"Ketulan bijih yang boleh dileburkan menjadi bahan pertukangan."}
+    bijih:{name:"Bijih Besi",category:"materials",rarity:"uncommon",icon:"⛏️",description:"Ketulan bijih yang boleh dileburkan menjadi bahan pertukangan."},
+    herba:{name:"Herba Hutan",category:"materials",rarity:"common",icon:"🌿",description:"Daun dan tumbuhan ubatan yang tumbuh liar di kawasan rimba."},
+    batu:{name:"Batu Sungai",category:"materials",rarity:"common",icon:"🪨",description:"Batu sungai yang sesuai dijadikan bahan asas pertukangan."}
   };
   const starter = [
     {id:"padi",qty:24},{id:"kayu",qty:30},{id:"cempaka",qty:12},
