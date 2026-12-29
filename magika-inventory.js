@@ -40,9 +40,9 @@
   function load(){
     try{
       const raw = localStorage.getItem(SAVE_KEY);
-      if(!raw) return starter.map(x=>({...x}));
+      if(!raw){localStorage.setItem("magika.farming.seed.grant.v1","1");return starter.map(x=>({...x}));}
       const parsed = JSON.parse(raw);
-      if(!Array.isArray(parsed)) return starter.map(x=>({...x}));
+      if(!Array.isArray(parsed)){localStorage.setItem("magika.farming.seed.grant.v1","1");return starter.map(x=>({...x}));}
       const items=parsed.filter(x=>catalog[x.id] && Number.isFinite(x.qty) && x.qty>0);
       // One-time seed grant for existing saves so the first farming system is playable.
       if(!localStorage.getItem("magika.farming.seed.grant.v1")){
