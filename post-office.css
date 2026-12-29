@@ -28,3 +28,10 @@
 #modal .modal-panel:has(.post-ui) .post-ui .post-message{font:600 12px/1.4 Georgia,"Times New Roman",serif!important;color:#263d2d!important;background:#e6efd9!important;padding:8px!important}
 #modal .modal-panel:has(.post-ui) .post-ui .post-foot{font:11px/1.4 Georgia,"Times New Roman",serif!important;color:#c8bd9f!important;margin-top:8px!important}
 @media(max-width:700px){#modal .modal-panel:has(.post-ui){width:calc(100vw - 22px)!important;max-height:82dvh!important;padding:13px!important}#modal .modal-panel:has(.post-ui) #modal-title{font-size:21px!important}#modal .modal-panel:has(.post-ui) .post-ui .post-card strong{font-size:14px!important}}
+
+/* User-selected compact type scale: Balai Pos */
+#modal .modal-panel:has(.post-ui) #modal-title{font-size:19px!important;line-height:1.2!important}
+#modal .modal-panel:has(.post-ui) .post-ui .post-intro,#modal .modal-panel:has(.post-ui) .post-ui>p{font-size:11px!important;line-height:1.4!important}
+#modal .modal-panel:has(.post-ui) .post-ui .post-card strong{font-size:13px!important;line-height:1.3!important}
+#modal .modal-panel:has(.post-ui) .post-ui .post-card>small,#modal .modal-panel:has(.post-ui) .post-ui .post-card-head small,#modal .modal-panel:has(.post-ui) .post-ui .post-card p{font-size:10px!important;line-height:1.4!important}
+#modal .modal-panel:has(.post-ui) .post-ui .post-tabs button{font-size:11px!important;line-height:1.25!important}
