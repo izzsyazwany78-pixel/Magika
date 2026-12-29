@@ -55,15 +55,28 @@
   if(art){art.src=isCity?"assets/kota-seri-mahkota.webp":"assets/pekan-seri-purnama-single.webp";art.alt=isCity?"Peta Kota Seri Mahkota":"Peta Pekan Seri Purnama";}
   const layer=document.getElementById("building-hotspots");
   if(layer){
-   layer.innerHTML=isCity?[
+   if(isCity){layer.innerHTML=[
     ["Istana Kencana",50,20,"Kediaman Sultan Arman Shah dan Sultanah Seri Melur."],
     ["Rumah Hang Tuah",23,40,"Kediaman Laksamana Hang Tuah."],
     ["Rumah Bawang Putih & Bawang Merah",22,69,"Kediaman dua saudari dan lokasi storyline mereka."],
     ["Pasar Seri Mahkota",51,62,"Pasar utama dengan kategori barangan yang lebih luas."],
     ["Makmal Alchemy",78,48,"Tempat mempelajari resipi, menghasilkan ramuan dan bereksperimen."],
     ["Gunung Ledang",82,18,"Kawasan quest Puteri Gunung Ledang."]
-   ].map(x=>'<button class="building-button" style="--x:'+x[1]+'%;--y:'+x[2]+'%" data-building="'+esc(x[0])+'" data-desc="'+esc(x[3])+'"><span>✦</span>'+esc(x[0])+'</button>').join("")
-   :'<button class="building-button" style="--x:35%;--y:22%" data-building="Dewan Pekan" data-desc="Balai pertemuan dan tempat pengumuman rasmi pekan.">🏛 Dewan Pekan</button><button class="building-button" style="--x:72%;--y:20%" data-building="Ladang" data-desc="Kawasan tanaman dan hasil pertanian penduduk.">🌾 Ladang</button><button class="building-button" style="--x:52%;--y:78%" data-building="Hutan Rimba" data-desc="Kawasan rimba berhampiran pekan.">🌿 Hutan Rimba</button>';
+   ].map(x=>'<button class="building-button" style="--x:'+x[1]+'%;--y:'+x[2]+'%" data-building="'+esc(x[0])+'" data-desc="'+esc(x[3])+'"><span>✦</span>'+esc(x[0])+'</button>').join("");}
+   else if(!layer.querySelector('[data-building="Pasar Seri Purnama"]')){layer.innerHTML=[
+    ["Dewan Pekan",35,22,"Balai pertemuan dan tempat pengumuman rasmi pekan.","🏛"],
+    ["Ladang",72,20,"Kawasan tanaman dan hasil pertanian penduduk.","🌾"],
+    ["Hutan Rimba",52,78,"Kawasan rimba berhampiran pekan.","🌿"],
+    ["Pasar Seri Purnama",63,36,"Pasar pekan yang menjual hasil tani, makanan dan barangan dari kota.","🛒"],
+    ["Kilang",84,36,"Kilang Beras Seri Purnama. Proses padi menjadi beras dan jual hasil terus di sini.","⚙"],
+    ["Kedai Runcit",12,45,"Mak Timah menjual benih, makanan dan barang keperluan.","🏪"],
+    ["Klinik",37,45,"Tempat mendapatkan rawatan dan memulihkan kesihatan.","✚"],
+    ["Kedai Tukang",29,50,"Bengkel tukang besi. Pak Pandai menerima kerja membaiki perkakas.","⚒"],
+    ["Kedai Makan",70,52,"Tempat penduduk menikmati hidangan dan minuman tempatan.","🍲"],
+    ["Jeti",13,70,"Tempat nelayan berlabuh dan membawa hasil tangkapan.","⚓"],
+    ["Balai Pos",40,68,"Tempat menerima kiriman dan khabar dari luar pekan.","✉"],
+    ["Rumah Pemain",78,72,"Rumah kayu milikmu. Beberapa bahagian masih perlu dibaiki.","⌂"]
+   ].map(x=>'<button class="building-button" style="--x:'+x[1]+'%;--y:'+x[2]+'%" data-building="'+esc(x[0])+'" data-desc="'+esc(x[3])+'"><span>'+x[4]+'</span>'+esc(x[0])+'</button>').join("");}
    layer.querySelectorAll(".building-button").forEach(b=>b.addEventListener("click",()=>{document.getElementById("interaction-title").textContent=b.dataset.building;document.getElementById("interaction-text").textContent=b.dataset.desc;document.getElementById("interaction").classList.remove("hidden")}));
   }
   const label=document.querySelector(".location-label strong");if(label)label.textContent=isCity?"Kota Seri Mahkota":"Pekan Seri Purnama";
