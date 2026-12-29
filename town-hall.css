@@ -8,3 +8,31 @@
 #modal .modal-panel:has(.hall-ui) .hall-ui .hall-project strong,#modal .modal-panel:has(.hall-ui) .hall-ui .hall-notices strong,#modal .modal-panel:has(.hall-ui) .hall-ui .hall-records h3{font-size:13px!important;line-height:1.3!important}
 #modal .modal-panel:has(.hall-ui) .hall-ui .hall-project small,#modal .modal-panel:has(.hall-ui) .hall-ui .hall-notices p,#modal .modal-panel:has(.hall-ui) .hall-ui .hall-notices article>small,#modal .modal-panel:has(.hall-ui) .hall-ui .hall-records p{font-size:10px!important;line-height:1.4!important}
 #modal .modal-panel:has(.hall-ui) .hall-ui .hall-project button{font-size:11px!important;line-height:1.25!important}
+
+/* Dewan Pekan hard reset: explicit selectors (avoid inherited global modal typography) */
+#modal-content .hall-ui{font-family:Georgia,"Times New Roman",serif!important;font-size:11px!important;line-height:1.4!important;color:#e8dfca!important}
+#modal-content .hall-ui *{font-family:Georgia,"Times New Roman",serif!important;letter-spacing:normal!important;line-height:1.4!important;box-sizing:border-box}
+#modal-content .hall-ui .hall-intro,
+#modal-content .hall-ui .hall-section-note{display:block!important;font-size:11px!important;color:#e8dfca!important;margin:4px 0 9px!important}
+#modal-content .hall-ui .hall-stats{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:7px 0!important}
+#modal-content .hall-ui .hall-stats span{display:block!important;padding:6px 9px!important;border:1px solid #d8c69d!important;border-radius:7px!important;background:#f2ead5!important;color:#354a39!important;font-size:11px!important}
+#modal-content .hall-ui .hall-stats b{font-size:12px!important;color:#315b43!important}
+#modal-content .hall-ui .hall-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:8px 0 12px!important}
+#modal-content .hall-ui .hall-tabs button{display:block!important;padding:8px 5px!important;border:1px solid #b99a5a!important;border-radius:7px!important;background:#eee2c4!important;color:#59452a!important;font-size:11px!important;font-weight:700!important}
+#modal-content .hall-ui .hall-tabs button.active{background:linear-gradient(#e8cb82,#c49a4e)!important;color:#302411!important}
+#modal-content .hall-ui .hall-notices,
+#modal-content .hall-ui .hall-projects{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;max-height:38vh!important;overflow-y:auto!important}
+#modal-content .hall-ui .hall-notices article,
+#modal-content .hall-ui .hall-project{display:block!important;padding:10px 12px!important;margin:0!important;background:#f8f0dd!important;border:1px solid #d8c69d!important;border-radius:8px!important;color:#51452f!important}
+#modal-content .hall-ui .hall-notices article>small{display:block!important;font-size:10px!important;color:#8a7044!important;margin:0 0 4px!important}
+#modal-content .hall-ui .hall-notices article strong,
+#modal-content .hall-ui .hall-project strong,
+#modal-content .hall-ui .hall-records h3{display:block!important;font-size:13px!important;line-height:1.3!important;color:#634329!important;margin:0 0 4px!important}
+#modal-content .hall-ui .hall-notices article p,
+#modal-content .hall-ui .hall-project small,
+#modal-content .hall-ui .hall-records p{display:block!important;font-size:10px!important;line-height:1.4!important;color:#5d513b!important;margin:4px 0!important}
+#modal-content .hall-ui .hall-project button{font-size:11px!important;line-height:1.25!important;padding:6px 9px!important;margin-top:6px!important}
+#modal-content .hall-ui .hall-records{display:block!important;padding:10px 12px!important;background:#f8f0dd!important;border:1px solid #d8c69d!important;border-radius:8px!important;color:#51452f!important;font-size:10px!important}
+#modal-content .hall-ui .hall-records p b{font-size:10px!important;color:#315b43!important}
+#modal-content .hall-ui .hall-message{display:block!important;padding:8px!important;margin:7px 0!important;background:#e6efd9!important;border:1px solid #a9c18e!important;border-radius:7px!important;font-size:11px!important;color:#263d2d!important}
+#modal-content .hall-ui .hall-foot{display:block!important;font-size:10px!important;line-height:1.35!important;color:#c8bd9f!important;margin-top:8px!important}
