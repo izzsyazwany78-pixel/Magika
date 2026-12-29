@@ -55,7 +55,7 @@
       </div>
       <div class="location-label"><small>KERAJAAN SERI MAHKOTA</small><strong>Pekan Seri Purnama</strong></div>
       <div class="map-controls"><button id="zoom-out" aria-label="Zum keluar">−</button><button id="zoom-in" aria-label="Zum masuk">+</button><button id="reset-view" aria-label="Tetapkan paparan">⌖</button></div>
-      <div class="quest-card"><small>✦ MISI UTAMA</small><strong>Kehidupan Baharu</strong><p>Terokai pekan dan kenali penduduknya.</p><button data-panel="Jurnal">Lihat jurnal</button></div>
+      <button class="journal-toggle" id="journal-toggle" type="button" aria-controls="quest-card" aria-expanded="true">Tutup jurnal</button><div class="quest-card" id="quest-card"><small>✦ MISI UTAMA</small><strong>Kehidupan Baharu</strong><p>Terokai pekan dan kenali penduduknya.</p><button data-panel="Jurnal">Lihat jurnal</button></div>
       <div class="hint">Sentuh bangunan atau penduduk untuk berinteraksi.</div>
       <div class="interaction-card hidden" id="interaction"><button class="close" id="interaction-close">×</button><small>LOKASI / PENDUDUK</small><strong id="interaction-title"></strong><p id="interaction-text"></p><button id="interaction-action">Berinteraksi</button></div>
     </section>
@@ -92,5 +92,8 @@
   <script src="magika-rest.js?v=rest-1"></script>
   <script src="magika-farming.js?v=xp-1"></script>
   <script src="magika-mill.js?v=xp-1"></script>
+  <script>
+    (()=>{const card=document.getElementById("quest-card"),toggle=document.getElementById("journal-toggle");if(!card||!toggle)return;toggle.addEventListener("click",()=>{const closed=card.classList.toggle("journal-hidden");toggle.setAttribute("aria-expanded",String(!closed));toggle.textContent=closed?"✦ Jurnal":"Tutup jurnal";toggle.classList.toggle("is-closed",closed);});})();
+  </script>
 </body>
 </html>
