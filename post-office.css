@@ -35,3 +35,8 @@
 #modal .modal-panel:has(.post-ui) .post-ui .post-card strong{font-size:13px!important;line-height:1.3!important}
 #modal .modal-panel:has(.post-ui) .post-ui .post-card>small,#modal .modal-panel:has(.post-ui) .post-ui .post-card-head small,#modal .modal-panel:has(.post-ui) .post-ui .post-card p{font-size:10px!important;line-height:1.4!important}
 #modal .modal-panel:has(.post-ui) .post-ui .post-tabs button{font-size:11px!important;line-height:1.25!important}
+
+/* Apply compact scale to every Balai Pos tab, including Kiriman Warga */
+#modal .modal-panel:has(.post-ui) .post-ui .post-note,#modal .modal-panel:has(.post-ui) .post-ui .post-empty{font-size:11px!important;line-height:1.4!important}
+#modal .modal-panel:has(.post-ui) .post-ui .post-card strong{font-size:13px!important}
+#modal .modal-panel:has(.post-ui) .post-ui .post-card p,#modal .modal-panel:has(.post-ui) .post-ui .post-card>small,#modal .modal-panel:has(.post-ui) .post-ui .post-card-head small{font-size:10px!important;line-height:1.4!important}
