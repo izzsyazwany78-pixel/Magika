@@ -12,10 +12,11 @@
     const e=energy(),d=date();
     content.innerHTML=`<section class="rest-panel"><div class="rest-emblem">⌂</div><h3>Rumah Kayu Pengembara</h3><p>Setelah penat mengembara, pulanglah ke rumah untuk melelapkan mata dan memulihkan tenaga.</p><div class="rest-status"><span>✧ Tenaga</span><strong>${e}/100</strong><div class="rest-track"><i style="width:${e}%"></i></div></div><div class="rest-date">Tahun ${d.year} · ${esc(d.day+" "+d.monthName)} · ${esc(d.time||"06:00")}</div><button type="button" class="action" id="rest-sleep">Tidur sehingga pagi</button><small class="rest-note">Tidur akan membawa hari keesokan bermula pada jam 6:00 pagi dan memulihkan tenaga sepenuhnya.</small></section>`;
     content.querySelector("#rest-sleep").addEventListener("click",sleep);
-    modal.classList.remove("hidden");
+    modal.classList.remove("hidden");window.MagikaJournal?.visit?.("Rumah Pemain");
   }
   function sleep(){
     if(!window.MagikaCalendar||!window.MagikaEnergy)return;
+    window.MagikaJournal?.visit?.("Rumah Pemain");
     window.MagikaCalendar.advanceDay();
     const before=energy();
     window.MagikaEnergy.restore(100);
