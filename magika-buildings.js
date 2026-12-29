@@ -127,5 +127,15 @@ document.getElementById("zoom-in").onclick=()=>{zoom=Math.min(1.8,zoom+.15);draw
 document.getElementById("interaction-close").onclick=()=>document.getElementById("interaction").classList.add("hidden");
 document.getElementById("interaction-action").onclick=()=>{if(selected)openPanel(selected.name,selected.desc);document.getElementById("interaction").classList.add("hidden")};
 const modal=document.getElementById("modal");
+// Closing any location menu also dismisses its interaction card and clears selection.
+const interactionCard=document.getElementById("interaction");
+const clearLocationInteraction=()=>{
+  if(modal.classList.contains("hidden")){
+    interactionCard.classList.add("hidden");
+    selected=null;
+  }
+};
+new MutationObserver(clearLocationInteraction).observe(modal,{attributes:true,attributeFilter:["class"]});
+
 function openPanel(title,desc){document.getElementById("modal-title").textContent=title;let body=desc||"Pilih bahagian untuk diterokai.";if(title==="Beg Simpanan")body="Beg Simpanan · Kapasiti tanpa had\n\nPadi ×24\nKayu ×30\nBunga Cempaka ×12\nIkan Keli ×8\nBijih Besi ×10\n\nIlustrasi item khusus akan ditambah dalam langkah aset.";else if(title==="Rumah")body="Rumah Permulaan\nRumah kayu tradisional milikmu. Di sini kau boleh berehat, menyimpan barang dan menghias ruang.";else if(title==="Profil")body="Pengembara · Tahap 1\nBangsa: belum dipilih\nKerajaan: Seri Mahkota\nSyiling: "+document.getElementById("coins").textContent+" S";document.getElementById("modal-content").innerHTML="<p>"+body.replace(/\n/g,"<br>")+"</p><button class='action' id='modal-ok'>Baik</button>";modal.classList.remove("hidden");document.getElementById("modal-ok").onclick=()=>modal.classList.add("hidden")}
 document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.panel)));document.getElementById("modal-close").onclick=()=>modal.classList.add("hidden");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.add("hidden")});window.addEventListener("resize",resize);resize();
