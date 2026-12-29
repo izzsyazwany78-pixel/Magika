@@ -106,7 +106,7 @@ function drawArtworkNpc(n,w,h){
  ctx.fillStyle="#fff4d7";ctx.font="bold 11px Georgia";ctx.textAlign="center";ctx.shadowColor="#244432";ctx.shadowBlur=4;ctx.fillText(n.name,0,-20);ctx.shadowBlur=0;ctx.restore()
 }
 function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
- if(artworkReady){ctx.save();ctx.translate(w/2+offsetX,h/2+offsetY);ctx.scale(zoom,zoom);drawArtwork(w,h);npcs.forEach(n=>drawArtworkNpc(n,w,h));ctx.restore();return}
+ if(artworkReady){ctx.save();ctx.translate(w/2+offsetX,h/2+offsetY);ctx.scale(zoom,zoom);drawArtwork(w,h);ctx.restore();return}
  ctx.save();ctx.translate(w/2+offsetX,h/2+offsetY);ctx.scale(zoom,zoom);drawGround(w,h);drawRiver();drawRoad();drawBridge();
  for(let i=0;i<30;i++)drawTree(-420+(i*137)%850,-330+((i*83)%650),.75+(i%3)*.12);
  places.forEach(drawHouse);drawStall(70,-15);drawStall(145,-30);drawStall(220,-10);
