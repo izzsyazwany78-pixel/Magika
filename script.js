@@ -22,7 +22,10 @@ const artworkHotspots=[
  {name:"Kilang",x:.87,y:.39,desc:"Kawasan pemprosesan hasil dan barangan pekan."}
 ];
 function drawArtwork(w,h){
- ctx.drawImage(mapArtwork,-w/2,-h/2,w,h);
+ // The uploaded artwork contains two stacked town views. Render only the upper
+ // clean view so the world canvas shows one continuous Pekan Seri Purnama map.
+ const singleMapHeight=Math.floor(mapArtwork.height*0.53);
+ ctx.drawImage(mapArtwork,0,0,mapArtwork.width,singleMapHeight,-w/2,-h/2,w,h);
 }
 
 let zoom=1,offsetX=0,offsetY=0,selected=null;
