@@ -21,7 +21,7 @@
       content.innerHTML=`<section class="fish-panel"><div class="fish-hero">🌊</div><h3>Air sungai mengalir tenang</h3><p>Lontarkan mata kail dan tunggu saat ikan menyambar umpan.</p><div class="fish-cost"><span>✧ Tenaga bagi setiap lontaran</span><b>${COST}</b></div><div class="fish-cost"><span>✧ Tenaga semasa</span><b>${energy.get()}/100</b></div><button type="button" class="action fish-cast" id="fish-cast" ${energy.get()<COST?"disabled":""}>Lontar mata kail</button><small class="fish-hint">Tekan “Sambar!” apabila penanda bergerak memasuki kawasan keemasan.</small></section>`;
       document.getElementById("fish-cast").addEventListener("click",startCast);
     }
-    modal.classList.remove("hidden");
+    modal.classList.remove("hidden");window.MagikaJournal?.visit?.("Jeti");
   }
   function startCast(){
     if(!energy.spend(COST)){openJeti();return;}
