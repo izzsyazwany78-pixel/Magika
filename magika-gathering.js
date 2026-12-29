@@ -7,13 +7,6 @@
   const energyBar=document.querySelector(".meter .energy");
   let energy=loadEnergy();
   const activities={
-    "Ladang":{
-      heading:"Hasil Tuaian",
-      intro:"Padi yang menguning menanti untuk dituai.",
-      verb:"Tuai padi",
-      reward:()=>({id:"padi",qty:2+Math.floor(Math.random()*3)}),
-      energy:10
-    },
     "Hutan Rimba":{
       heading:"Mengutip Herba Hutan",
       intro:"Cari rumpun herba yang tumbuh di bawah teduhan pepohon. Kutipan kali ini menghasilkan dua ikat herba.",
