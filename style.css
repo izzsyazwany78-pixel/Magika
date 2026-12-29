@@ -313,3 +313,9 @@ body.game-started .game-shell{visibility:visible}
 .on-fields .on-select:focus{outline:2px solid #e4c47c;outline-offset:2px}
 .on-fields .on-select option{background:#10251c;color:#f4e4bf}
 @media(max-width:760px){.on-figure-stage{min-height:270px}.on-full-figure{height:270px;width:205px}.on-preview{display:grid;grid-template-columns:145px 1fr;min-height:290px}.on-fields .on-select{min-height:48px;font-size:15px}}
+
+/* Real race-and-gender character artwork */
+.on-character-art{display:block;width:100%;height:100%;max-height:390px;object-fit:contain;object-position:center bottom;border-radius:14px;filter:drop-shadow(0 12px 18px #0008)}
+.on-preview .on-figure-stage{min-height:320px}
+.on-art-error{color:#f4e4bf;text-align:center;padding:20px}
+@media(max-width:760px){.on-preview .on-figure-stage{min-height:250px}.on-character-art{max-height:300px}}
