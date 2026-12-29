@@ -41,6 +41,14 @@
     joran_asas:{name:"Joran Asas",category:"tools",rarity:"common",icon:"🎣",description:"Joran ringkas untuk membantu aktiviti memancing."},
     tukul_batu:{name:"Tukul Batu",category:"tools",rarity:"common",icon:"🔨",description:"Perkakas asas untuk kerja membentuk dan membaiki."},
     herba:{name:"Herba Hutan",category:"materials",rarity:"common",icon:"🌿",description:"Daun dan tumbuhan ubatan yang tumbuh liar di kawasan rimba."},
+    cendawan_liar:{name:"Cendawan Liar",category:"materials",rarity:"common",icon:"🍄",description:"Cendawan hutan untuk kegunaan alchemy."},
+    cendawan_bercahaya:{name:"Cendawan Bercahaya",category:"materials",rarity:"rare",icon:"🍄",description:"Cendawan langka untuk alchemy."},
+    arnab_liar:{name:"Arnab Liar",category:"misc",rarity:"common",icon:"🐇",description:"Haiwan buruan yang boleh dijual di pasar."},
+    burung_hutan:{name:"Burung Hutan",category:"misc",rarity:"common",icon:"🐦",description:"Burung liar yang ditangkap ketika memburu."},
+    ayam_hutan:{name:"Ayam Hutan",category:"misc",rarity:"uncommon",icon:"🐓",description:"Buruan yang lebih sukar ditemui."},
+    kijang:{name:"Kijang",category:"misc",rarity:"rare",icon:"🦌",description:"Haiwan hutan yang jarang diperoleh."},
+    rusa:{name:"Rusa",category:"misc",rarity:"epic",icon:"🦌",description:"Buruan besar yang amat sukar ditemui."},
+    rusa_putih:{name:"Rusa Putih",category:"misc",rarity:"legendary",icon:"✨",description:"Buruan legenda yang sangat jarang ditemui."},
     batu:{name:"Batu Sungai",category:"materials",rarity:"common",icon:"🪨",description:"Batu sungai yang sesuai dijadikan bahan asas pertukangan."}
   };
   const starter = [
