@@ -5,9 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#102b24">
   <title>MAGIKA — Seri Mahkota</title>
-  <link rel="stylesheet" href="style.css?v=hudscale-50">
+  <link rel="stylesheet" href="style.css?v=onboarding-1">
 </head>
 <body>
+  <section class="onboarding" id="onboarding" aria-live="polite">
+    <div class="onboarding-backdrop"></div>
+    <div class="onboarding-wrap">
+      <header class="onboarding-header"><div class="onboarding-mark">✿</div><div><div class="onboarding-wordmark">MAGIKA</div><small>LEGENDA TUJUH ASAL</small></div><div class="onboarding-rule"></div><span class="onboarding-era">SEBUAH FANTASI MELAYU KLASIK</span></header>
+      <main class="onboarding-content" id="onboarding-content"></main>
+      <footer class="onboarding-footer"><span>✦</span> DUNIA LEGENDA MELAYU <span>✦</span></footer>
+    </div>
+  </section>
   <main class="game-shell">
     <header class="top-hud">
       <div class="identity"><div class="crest"><svg viewBox="0 0 48 48" aria-hidden="true"><g><ellipse cx="24" cy="10" rx="5" ry="8"/><ellipse cx="36" cy="22" rx="5" ry="8" transform="rotate(70 36 22)"/><ellipse cx="30" cy="36" rx="5" ry="8" transform="rotate(145 30 36)"/><ellipse cx="16" cy="36" rx="5" ry="8" transform="rotate(215 16 36)"/><ellipse cx="12" cy="22" rx="5" ry="8" transform="rotate(290 12 22)"/><circle cx="24" cy="24" r="5"/></g></svg></div><div><strong id="player-name">Pengembara</strong><small>Tahap 1 · Pengembara Baharu</small></div></div>
@@ -50,6 +58,7 @@
     </footer>
   </main>
   <div class="modal hidden" id="modal" role="dialog" aria-modal="true"><section class="modal-panel"><button class="close" id="modal-close">×</button><div class="modal-kicker">MAGIKA · SERI MAHKOTA</div><h2 id="modal-title"></h2><div id="modal-content"></div></section></div>
-  <script src="magika-buildings.js?v=buildings-1"></script>
+  <script src="magika-onboarding.js?v=onboarding-1"></script>
+  <script src="magika-buildings.js?v=static-npc-1"></script>
 </body>
 </html>

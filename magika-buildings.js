@@ -42,24 +42,13 @@ const places=[
 {name:"Balai Pekan",kind:"hall",x:-20,y:-245,desc:"Tempat penduduk berkumpul dan menerima pengumuman."}
 ];
 const npcs=[
-{name:"Mak Timah",x:300,y:65,artX:.15,artY:.49,desc:"Assalamualaikum, anakanda! Silakan singgah. Ada barang baharu tiba dari kota.",schedule:[{from:7,to:12,x:.15,y:.49},{from:12,to:14,x:.58,y:.43},{from:14,to:18,x:.15,y:.49},{from:18,to:24,x:.23,y:.62}]},
-{name:"Pak Pandai",x:300,y:225,artX:.27,artY:.57,desc:"Hendak membaiki perkakas? Bawa kemari, biar hamba periksa.",schedule:[{from:8,to:12,x:.27,y:.57},{from:12,to:13,x:.58,y:.43},{from:13,to:17,x:.27,y:.57},{from:17,to:24,x:.34,y:.22}]},
-{name:"Awang",x:-315,y:-45,artX:.10,artY:.73,desc:"Air sungai tenang hari ini. Elok benar untuk turun menjala.",schedule:[{from:5,to:11,x:.10,y:.73},{from:11,to:13,x:.58,y:.43},{from:13,to:17,x:.10,y:.73},{from:17,to:24,x:.42,y:.70}]},
-{name:"Cik Suri",x:35,y:230,artX:.72,artY:.56,desc:"Singgahlah dahulu. Hamba baru sahaja mengangkat kuih dari dapur.",schedule:[{from:6,to:14,x:.72,y:.56},{from:14,to:16,x:.58,y:.43},{from:16,to:20,x:.72,y:.56},{from:20,to:24,x:.82,y:.72}]}
+{name:"Mak Timah",x:300,y:65,artX:.15,artY:.49,desc:"Assalamualaikum, anakanda! Silakan singgah. Ada barang baharu tiba dari kota."},
+{name:"Pak Pandai",x:300,y:225,artX:.27,artY:.57,desc:"Hendak membaiki perkakas? Bawa kemari, biar hamba periksa."},
+{name:"Awang",x:-315,y:-45,artX:.10,artY:.73,desc:"Air sungai tenang hari ini. Elok benar untuk turun menjala."},
+{name:"Cik Suri",x:35,y:230,artX:.72,artY:.56,desc:"Singgahlah dahulu. Hamba baru sahaja mengangkat kuih dari dapur."}
 ];
 let gameMinutes=8*60, lastClockTick=Date.now();
 function currentGameHour(){return Math.floor(gameMinutes/60)%24}
-function updateNpcRoutines(){
- const now=Date.now(),elapsed=Math.max(0,now-lastClockTick);lastClockTick=now;
- gameMinutes=(gameMinutes+elapsed/1000)%1440;
- for(const n of npcs){
-  const hour=currentGameHour(),slot=n.schedule.find(s=>hour>=s.from&&hour<s.to)||n.schedule[0];
-  const dx=slot.x-n.artX,dy=slot.y-n.artY,dist=Math.hypot(dx,dy),step=.00065;
-  if(dist>.002){const move=Math.min(dist,step);n.artX+=dx/dist*move;n.artY+=dy/dist*move}
- }
- const clock=document.getElementById("world-time");
- if(clock){const h=currentGameHour(),m=Math.floor(gameMinutes%60);clock.textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")}
-}
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);draw()}
 function iso(x,y){return{x:(x-y)*.72,y:(x+y)*.38}}
 function polygon(points,fill,stroke=null,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
@@ -139,4 +128,4 @@ document.getElementById("interaction-close").onclick=()=>document.getElementById
 document.getElementById("interaction-action").onclick=()=>{if(selected)openPanel(selected.name,selected.desc);document.getElementById("interaction").classList.add("hidden")};
 const modal=document.getElementById("modal");
 function openPanel(title,desc){document.getElementById("modal-title").textContent=title;let body=desc||"Pilih bahagian untuk diterokai.";if(title==="Beg Simpanan")body="Beg Simpanan · Kapasiti tanpa had\n\nPadi ×24\nKayu ×30\nBunga Cempaka ×12\nIkan Keli ×8\nBijih Besi ×10\n\nIlustrasi item khusus akan ditambah dalam langkah aset.";else if(title==="Rumah")body="Rumah Permulaan\nRumah kayu tradisional milikmu. Di sini kau boleh berehat, menyimpan barang dan menghias ruang.";else if(title==="Profil")body="Pengembara · Tahap 1\nBangsa: belum dipilih\nKerajaan: Seri Mahkota\nSyiling: "+document.getElementById("coins").textContent+" S";document.getElementById("modal-content").innerHTML="<p>"+body.replace(/\n/g,"<br>")+"</p><button class='action' id='modal-ok'>Baik</button>";modal.classList.remove("hidden");document.getElementById("modal-ok").onclick=()=>modal.classList.add("hidden")}
-document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.panel)));document.getElementById("modal-close").onclick=()=>modal.classList.add("hidden");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.add("hidden")});window.addEventListener("resize",resize);setInterval(()=>{updateNpcRoutines();draw()},1000);resize();
+document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.panel)));document.getElementById("modal-close").onclick=()=>modal.classList.add("hidden");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.add("hidden")});window.addEventListener("resize",resize);resize();
