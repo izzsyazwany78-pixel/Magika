@@ -1,0 +1,141 @@
+(()=> {
+  const SAVE_KEY = "magika.inventory.v1";
+  const categories = [
+    ["Semua","all"],["Bahan","materials"],["Pertanian","farming"],["Ikan","fish"],
+    ["Makanan","food"],["Peralatan","tools"],["Misi","quest"],["Lain-lain","misc"]
+  ];
+  const rarityNames = {
+    common:"Biasa", uncommon:"Tidak Lazim", rare:"Langka",
+    epic:"Epik", legendary:"Legenda", mythical:"Mitos"
+  };
+  const catalog = {
+    padi:{name:"Padi",category:"farming",rarity:"common",icon:"🌾",description:"Hasil tanaman padi dari sawah Pekan Seri Purnama."},
+    kayu:{name:"Kayu",category:"materials",rarity:"common",icon:"🪵",description:"Bahan asas untuk membina dan menghasilkan pelbagai barangan."},
+    cempaka:{name:"Bunga Cempaka",category:"materials",rarity:"uncommon",icon:"🌼",description:"Bunga harum yang tumbuh di sekitar pekan. Digunakan dalam ramuan dan hasil kraftangan."},
+    keli:{name:"Ikan Keli",category:"fish",rarity:"common",icon:"🐟",description:"Ikan air tawar yang diperoleh daripada sungai dan jeti."},
+    bijih:{name:"Bijih Besi",category:"materials",rarity:"uncommon",icon:"⛏️",description:"Ketulan bijih yang boleh dileburkan menjadi bahan pertukangan."}
+  };
+  const starter = [
+    {id:"padi",qty:24},{id:"kayu",qty:30},{id:"cempaka",qty:12},
+    {id:"keli",qty:8},{id:"bijih",qty:10}
+  ];
+  let inventory = load();
+  let activeCategory = "all";
+  let searchTerm = "";
+  let selectedId = null;
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(SAVE_KEY);
+      if(!raw) return starter.map(x=>({...x}));
+      const parsed = JSON.parse(raw);
+      if(!Array.isArray(parsed)) return starter.map(x=>({...x}));
+      return parsed.filter(x=>catalog[x.id] && Number.isFinite(x.qty) && x.qty>0);
+    }catch(e){ return starter.map(x=>({...x})); }
+  }
+  function save(){ try{localStorage.setItem(SAVE_KEY,JSON.stringify(inventory));}catch(e){} }
+  function esc(value){
+    return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function itemFor(id){return catalog[id];}
+  function countAll(){return inventory.reduce((n,x)=>n+x.qty,0);}
+  function stackCount(){return inventory.length;}
+  function openBag(){
+    selectedId = null;
+    activeCategory = "all";
+    searchTerm = "";
+    render();
+    document.getElementById("modal-title").textContent = "Beg Simpanan";
+    document.getElementById("modal").classList.remove("hidden");
+  }
+  function filtered(){
+    return inventory.filter(stack=>{
+      const item=itemFor(stack.id);
+      const matchesCategory=activeCategory==="all" || item.category===activeCategory;
+      const matchesSearch=(item.name+" "+item.description).toLowerCase().includes(searchTerm.toLowerCase());
+      return matchesCategory && matchesSearch;
+    }).sort((a,b)=>itemFor(a.id).name.localeCompare(itemFor(b.id).name,"ms"));
+  }
+  function render(){
+    const host=document.getElementById("modal-content");
+    if(!host)return;
+    const visible=filtered();
+    const selected=selectedId?inventory.find(x=>x.id===selectedId):null;
+    const item=selected?itemFor(selected.id):null;
+    host.innerHTML=`
+      <section class="inventory-ui" aria-label="Beg Simpanan">
+        <header class="inv-summary">
+          <div class="inv-summary-mark">✧</div>
+          <div class="inv-summary-copy"><strong>Bekalan Pengembara</strong><span>Segala milikmu tersimpan di sini.</span></div>
+          <div class="inv-total"><b>${countAll()}</b><small>BARANG</small></div>
+        </header>
+        <div class="inv-tools">
+          <label class="inv-search"><span aria-hidden="true">⌕</span><input id="inv-search-input" type="search" placeholder="Cari barangan..." value="${esc(searchTerm)}" autocomplete="off"></label>
+          <span class="inv-capacity">✦ ${stackCount()} jenis · Tiada had ruang</span>
+        </div>
+        <nav class="inv-categories" aria-label="Kategori barangan">
+          ${categories.map(([label,key])=>`<button type="button" class="inv-category ${activeCategory===key?"active":""}" data-category="${key}">${label}</button>`).join("")}
+        </nav>
+        <div class="inv-grid-wrap">
+          ${visible.length?'<div class="inv-grid">'+visible.map(stack=>{
+            const data=itemFor(stack.id);
+            return `<button type="button" class="inv-slot rarity-${data.rarity} ${selectedId===stack.id?"chosen":""}" data-item="${stack.id}" aria-label="${esc(data.name)}, jumlah ${stack.qty}">
+              <span class="inv-rarity-dot"></span><span class="inv-item-icon">${data.icon}</span>
+              <span class="inv-item-name">${esc(data.name)}</span><span class="inv-item-qty">×${stack.qty}</span>
+            </button>`;
+          }).join("")+'</div>':'<div class="inv-empty"><span>❧</span><strong>Tiada barangan ditemui</strong><small>Cuba kategori atau kata carian yang lain.</small></div>'}
+        </div>
+        ${item?detailMarkup(item,selected):'<div class="inv-prompt"><span>✦</span> Pilih sesuatu barangan untuk melihat keterangannya.</div>'}
+        <footer class="inv-legend">
+          <span><i class="rarity-swatch common"></i>Biasa</span><span><i class="rarity-swatch uncommon"></i>Tidak Lazim</span><span><i class="rarity-swatch rare"></i>Langka</span><span><i class="rarity-swatch epic"></i>Epik</span><span><i class="rarity-swatch legendary"></i>Legenda</span><span><i class="rarity-swatch mythical"></i>Mitos</span>
+        </footer>
+      </section>`;
+    const input=document.getElementById("inv-search-input");
+    input?.addEventListener("input",e=>{searchTerm=e.target.value;const pos=e.target.selectionStart;render();const next=document.getElementById("inv-search-input");next?.focus();next?.setSelectionRange(pos,pos);});
+    host.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;selectedId=null;render()}));
+    host.querySelectorAll("[data-item]").forEach(btn=>btn.addEventListener("click",()=>{selectedId=btn.dataset.item;render()}));
+    host.querySelectorAll("[data-inv-action]").forEach(btn=>btn.addEventListener("click",()=>act(btn.dataset.invAction)));
+  }
+  function detailMarkup(item,stack){
+    return `<aside class="inv-detail">
+      <div class="inv-detail-art rarity-${item.rarity}"><span>${item.icon}</span></div>
+      <div class="inv-detail-copy"><div class="inv-detail-top"><strong>${esc(item.name)}</strong><span class="inv-rarity-label rarity-text-${item.rarity}">${rarityNames[item.rarity]}</span></div>
+        <p>${esc(item.description)}</p><small>Jumlah dimiliki: <b>×${stack.qty}</b></small>
+        <div class="inv-actions"><button type="button" data-inv-action="split" ${stack.qty<2?"disabled":""}>Asingkan</button><button type="button" class="danger" data-inv-action="drop">Buang 1</button></div>
+      </div>
+    </aside>`;
+  }
+  function act(action){
+    const stack=inventory.find(x=>x.id===selectedId);
+    if(!stack)return;
+    if(action==="drop"){
+      if(!confirm("Buang satu "+itemFor(stack.id).name+" daripada beg?"))return;
+      stack.qty-=1;
+      if(stack.qty<=0){inventory=inventory.filter(x=>x.id!==stack.id);selectedId=null;}
+    }else if(action==="split"){
+      const amount=Number(prompt("Berapa banyak hendak diasingkan? (1 hingga "+(stack.qty-1)+")","1"));
+      if(!Number.isInteger(amount)||amount<1||amount>=stack.qty)return;
+      // A split creates a second stack of the same item, preserving the total quantity.
+      inventory.push({id:stack.id,qty:amount});
+      stack.qty-=amount;
+    }
+    save();render();
+  }
+  const originalOpenPanel=window.openPanel;
+  window.openPanel=function(title,desc){
+    if(title==="Beg Simpanan" || title==="Beg"){openBag();return;}
+    if(typeof originalOpenPanel==="function")return originalOpenPanel(title,desc);
+  };
+  document.querySelectorAll('[data-panel="Beg Simpanan"]').forEach(button=>button.addEventListener("click",e=>{e.preventDefault();openBag()}));
+  window.MagikaInventory={open:openBag,getItems:()=>inventory.map(x=>({...x})),add:(id,qty=1)=>{
+    if(!catalog[id]||!Number.isInteger(qty)||qty<1)return false;
+    const existing=inventory.find(x=>x.id===id);
+    if(existing)existing.qty+=qty;else inventory.push({id,qty});
+    save();return true;
+  },remove:(id,qty=1)=>{
+    const stack=inventory.find(x=>x.id===id);
+    if(!stack||!Number.isInteger(qty)||qty<1||stack.qty<qty)return false;
+    stack.qty-=qty;if(!stack.qty)inventory=inventory.filter(x=>x.id!==id);
+    save();return true;
+  }};
+})();
