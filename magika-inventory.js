@@ -14,6 +14,12 @@
     cempaka:{name:"Bunga Cempaka",category:"materials",rarity:"uncommon",icon:"🌼",description:"Bunga harum yang tumbuh di sekitar pekan. Digunakan dalam ramuan dan hasil kraftangan."},
     keli:{name:"Ikan Keli",category:"fish",rarity:"common",icon:"🐟",description:"Ikan air tawar yang diperoleh daripada sungai dan jeti."},
     bijih:{name:"Bijih Besi",category:"materials",rarity:"uncommon",icon:"⛏️",description:"Ketulan bijih yang boleh dileburkan menjadi bahan pertukangan."},
+    batu:{name:"Batu Sungai",category:"materials",rarity:"common",icon:"🪨",description:"Batu sungai yang boleh digunakan untuk menghasilkan perkakas asas."},
+    papan_kayu:{name:"Papan Kayu",category:"materials",rarity:"common",icon:"🪚",description:"Kayu yang telah dipotong dan diratakan untuk kerja pertukangan."},
+    tali_serat:{name:"Tali Serat",category:"materials",rarity:"uncommon",icon:"🪢",description:"Tali yang dianyam daripada serat tumbuhan."},
+    ubat_herba:{name:"Ubat Herba",category:"food",rarity:"uncommon",icon:"🧪",description:"Ramuan ringkas daripada herba dan bunga cempaka."},
+    joran_asas:{name:"Joran Asas",category:"tools",rarity:"common",icon:"🎣",description:"Joran ringkas untuk membantu aktiviti memancing."},
+    tukul_batu:{name:"Tukul Batu",category:"tools",rarity:"common",icon:"🔨",description:"Perkakas asas untuk kerja membentuk dan membaiki."},
     herba:{name:"Herba Hutan",category:"materials",rarity:"common",icon:"🌿",description:"Daun dan tumbuhan ubatan yang tumbuh liar di kawasan rimba."},
     batu:{name:"Batu Sungai",category:"materials",rarity:"common",icon:"🪨",description:"Batu sungai yang sesuai dijadikan bahan asas pertukangan."}
   };
@@ -133,7 +139,7 @@
     const existing=inventory.find(x=>x.id===id);
     if(existing)existing.qty+=qty;else inventory.push({id,qty});
     save();return true;
-  },remove:(id,qty=1)=>{
+  },registerItem:(id,data)=>{if(!id||!data||!data.name||!data.category||!data.rarity||!data.icon)return false;catalog[id]={...data};return true;},has:(id,qty=1)=>{const s=inventory.find(x=>x.id===id);return !!s&&s.qty>=qty;},remove:(id,qty=1)=>{
     const stack=inventory.find(x=>x.id===id);
     if(!stack||!Number.isInteger(qty)||qty<1||stack.qty<qty)return false;
     stack.qty-=qty;if(!stack.qty)inventory=inventory.filter(x=>x.id!==id);
