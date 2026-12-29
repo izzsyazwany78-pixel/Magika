@@ -1,0 +1,24 @@
+/* MAGIKA farm plots */
+.farm-ui{color:#eadbb8;font:12px/1.5 Georgia,"Times New Roman",serif}
+.farm-intro>p{margin:0 0 10px;color:#d4c39b}
+.farm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.farm-stats span{display:flex;flex-direction:column;gap:3px;padding:7px 5px;border:1px solid #806b42;border-radius:7px;background:#10251c;color:#cdbb91;text-align:center;font-size:9px}
+.farm-stats b{color:#f1d58e;font-size:13px}
+.farm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.farm-plot{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:9px 5px;border:1px solid #856b40;border-radius:8px;background:linear-gradient(160deg,#3a3522,#18251a);text-align:center}
+.farm-plot.planted{background:linear-gradient(160deg,#30472c,#13251a)}
+.farm-plot.mature{border-color:#d7b767;background:linear-gradient(160deg,#594a25,#23351f)}
+.farm-plot-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid #b29152;border-radius:7px;background:#111e16;font-size:26px}
+.farm-plot>strong{color:#f0d99c;font-size:10px}.farm-status{min-height:23px;color:#d0bf99;font-size:9px}
+.farm-plot small{min-height:13px;color:#b9aa87;font-size:8px}
+.farm-progress{width:90%;height:5px;overflow:hidden;border:1px solid #7e693e;border-radius:5px;background:#09140f}
+.farm-progress i{display:block;height:100%;background:linear-gradient(90deg,#527e54,#e2c36e)}
+.farm-plot button{width:100%;min-height:28px;padding:5px 2px;border:1px solid #a78950;border-radius:5px;background:linear-gradient(#43563a,#1a3021);color:#f4e2b6;font-size:9px}
+.farm-plot button:disabled{opacity:.5}
+.farm-day-control{margin-top:12px;padding:10px;border:1px solid #806b42;border-radius:8px;background:#10251c;text-align:center}
+.farm-day-control p{margin:0 0 8px;color:#cdbb91;font-size:10px}
+.farm-day-control button{width:100%;padding:9px!important}
+.farm-note{display:block;margin-top:10px;color:#b9aa87;font-size:9px;line-height:1.5}
+.farm-notice{display:grid;justify-items:center;padding:18px 8px;text-align:center;color:#eadbb8}
+.farm-notice>div{font-size:48px}.farm-notice h3{margin:7px 0;color:#f1d58e}.farm-notice p{margin:0 0 12px;color:#cdbb91}.farm-notice button{width:100%}
+@media(max-width:390px){.farm-grid{gap:5px}.farm-plot{padding:7px 3px}.farm-plot-icon{width:36px;height:36px}}
