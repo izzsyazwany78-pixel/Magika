@@ -26,10 +26,16 @@ function getArtworkRect(w,h){
  const width=mapArtwork.width*scale,height=mapArtwork.height*scale;
  return {x:(w-width)/2,y:(h-height)/2,width,height};
 }
+function getArtworkRect(w,h){
+ const scale=Math.min(w/mapArtwork.width,h/mapArtwork.height);
+ const width=mapArtwork.width*scale,height=mapArtwork.height*scale;
+ return {x:(w-width)/2,y:(h-height)/2,width,height};
+}
 function drawArtwork(w,h){
- // Preserve the complete original illustration without cropping or stretching.
+ // Show the one complete uploaded map. Never crop or repeat the artwork.
  const r=getArtworkRect(w,h);
- ctx.fillStyle="#173b2d";ctx.fillRect(-w/2,-h/2,w,h);
+ ctx.fillStyle="#173b2d";
+ ctx.fillRect(-w/2,-h/2,w,h);
  ctx.drawImage(mapArtwork,-w/2+r.x,-h/2+r.y,r.width,r.height);
 }
 
