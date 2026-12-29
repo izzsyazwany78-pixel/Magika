@@ -130,3 +130,29 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
  .meter{height:5px!important}
  .hint{bottom:53px!important}
 }
+
+
+/* Match the bottom navigation height to the HP/Energy panel, with readable icons and labels. */
+.bottom-hud{display:flex!important;align-items:stretch!important}
+.vitals{height:84px!important;min-height:84px!important;width:min(330px,24vw)!important;align-self:flex-end!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:8px!important;padding:9px 12px!important}
+.vitals>div{display:grid!important;grid-template-columns:54px 1fr!important;align-items:center!important;gap:7px!important}
+.vitals span{font-size:11px!important}
+.meter{height:9px!important}
+.main-menu{height:84px!important;min-height:84px!important;max-height:84px!important;max-width:950px!important;flex:1 1 auto!important;align-self:flex-end!important;gap:5px!important}
+.main-menu button{height:84px!important;min-height:84px!important;max-height:84px!important;flex:1 1 0!important;padding:7px 4px!important;gap:5px!important;border-radius:13px 13px 8px 8px!important}
+.main-menu button:before{inset:3px!important;border-radius:10px 10px 6px 6px!important}
+.main-menu svg{width:clamp(19px,1.8vw,24px)!important;height:clamp(19px,1.8vw,24px)!important;stroke-width:2!important}
+.main-menu span{font-size:clamp(8px,.85vw,11px)!important;line-height:1.1!important}
+.hint{bottom:94px!important}
+@media(max-width:700px){
+ .bottom-hud{align-items:stretch!important;gap:4px!important}
+ .vitals{width:96px!important;height:64px!important;min-height:64px!important;padding:5px!important;gap:5px!important}
+ .vitals>div{grid-template-columns:1fr!important;gap:1px!important}
+ .vitals span{font-size:7px!important}
+ .meter{height:5px!important}
+ .main-menu{height:64px!important;min-height:64px!important;max-height:64px!important;gap:2px!important}
+ .main-menu button{height:64px!important;min-height:64px!important;max-height:64px!important;padding:4px 1px!important;gap:3px!important}
+ .main-menu svg{width:17px!important;height:17px!important}
+ .main-menu span{font-size:6px!important}
+ .hint{bottom:72px!important}
+}
