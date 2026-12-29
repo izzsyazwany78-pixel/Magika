@@ -33,7 +33,7 @@
     message=qty+" Beras berjaya dijual. "+(qty*SELL_PRICE)+" Syiling diterima.";render();
   }
   function render(){
-    settle();title.textContent="Kilang Beras Seri Purnama";
+    window.MagikaNotifications?.markSeen?.("Kilang");settle();title.textContent="Kilang Beras Seri Purnama";
     const padi=count("padi"),beras=count("beras"),busy=state.remaining>0;
     const left=busy?Math.max(0,state.endsAt-Date.now()):0,mins=Math.floor(left/60000),secs=Math.floor((left%60000)/1000);
     const progress=busy?Math.max(0,Math.min(100,100-left/BATCH_TIME*100)):0;
