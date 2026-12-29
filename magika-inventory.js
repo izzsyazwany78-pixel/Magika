@@ -10,6 +10,7 @@
   };
   const catalog = {
     padi:{name:"Padi",category:"farming",rarity:"common",icon:"🌾",description:"Hasil tanaman padi dari sawah Pekan Seri Purnama."},
+    benih_padi:{name:"Benih Padi",category:"farming",rarity:"common",icon:"🌱",description:"Benih pilihan untuk ditanam di petak sawah."},
     kayu:{name:"Kayu",category:"materials",rarity:"common",icon:"🪵",description:"Bahan asas untuk membina dan menghasilkan pelbagai barangan."},
     cempaka:{name:"Bunga Cempaka",category:"materials",rarity:"uncommon",icon:"🌼",description:"Bunga harum yang tumbuh di sekitar pekan. Digunakan dalam ramuan dan hasil kraftangan."},
     keli:{name:"Ikan Keli",category:"fish",rarity:"common",icon:"🐟",description:"Ikan air tawar yang diperoleh daripada sungai dan jeti."},
@@ -28,7 +29,7 @@
     batu:{name:"Batu Sungai",category:"materials",rarity:"common",icon:"🪨",description:"Batu sungai yang sesuai dijadikan bahan asas pertukangan."}
   };
   const starter = [
-    {id:"padi",qty:24},{id:"kayu",qty:30},{id:"cempaka",qty:12},
+    {id:"padi",qty:24},{id:"benih_padi",qty:8},{id:"kayu",qty:30},{id:"cempaka",qty:12},
     {id:"keli",qty:8},{id:"bijih",qty:10}
   ];
   let inventory = load();
@@ -42,7 +43,15 @@
       if(!raw) return starter.map(x=>({...x}));
       const parsed = JSON.parse(raw);
       if(!Array.isArray(parsed)) return starter.map(x=>({...x}));
-      return parsed.filter(x=>catalog[x.id] && Number.isFinite(x.qty) && x.qty>0);
+      const items=parsed.filter(x=>catalog[x.id] && Number.isFinite(x.qty) && x.qty>0);
+      // One-time seed grant for existing saves so the first farming system is playable.
+      if(!localStorage.getItem("magika.farming.seed.grant.v1")){
+        const seed=items.find(x=>x.id==="benih_padi");
+        if(seed)seed.qty+=8;else items.push({id:"benih_padi",qty:8});
+        localStorage.setItem("magika.farming.seed.grant.v1","1");
+        try{localStorage.setItem(SAVE_KEY,JSON.stringify(items));}catch(e){}
+      }
+      return items;
     }catch(e){ return starter.map(x=>({...x})); }
   }
   function save(){ try{localStorage.setItem(SAVE_KEY,JSON.stringify(inventory));}catch(e){} }
