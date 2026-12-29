@@ -40,3 +40,8 @@
 #modal .modal-panel:has(.post-ui) .post-ui .post-note,#modal .modal-panel:has(.post-ui) .post-ui .post-empty{font-size:11px!important;line-height:1.4!important}
 #modal .modal-panel:has(.post-ui) .post-ui .post-card strong{font-size:13px!important}
 #modal .modal-panel:has(.post-ui) .post-ui .post-card p,#modal .modal-panel:has(.post-ui) .post-ui .post-card>small,#modal .modal-panel:has(.post-ui) .post-ui .post-card-head small{font-size:10px!important;line-height:1.4!important}
+
+/* Compact scale across all Balai Pos tabs, including Kiriman Warga */
+#modal .modal-panel:has(.post-ui) .post-ui .post-note,#modal .modal-panel:has(.post-ui) .post-ui .post-empty{font-size:11px!important;line-height:1.4!important}
+#modal .modal-panel:has(.post-ui) .post-ui .post-card strong{font-size:13px!important}
+#modal .modal-panel:has(.post-ui) .post-ui .post-card p,#modal .modal-panel:has(.post-ui) .post-ui .post-card>small,#modal .modal-panel:has(.post-ui) .post-ui .post-card-head small{font-size:10px!important;line-height:1.4!important}
