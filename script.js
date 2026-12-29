@@ -21,11 +21,16 @@ const artworkHotspots=[
  {name:"Ladang",x:.68,y:.20,desc:"Kawasan tanaman dan hasil pertanian penduduk."},
  {name:"Kilang",x:.87,y:.39,desc:"Kawasan pemprosesan hasil dan barangan pekan."}
 ];
+function getArtworkRect(w,h){
+ const scale=Math.min(w/mapArtwork.width,h/mapArtwork.height);
+ const width=mapArtwork.width*scale,height=mapArtwork.height*scale;
+ return {x:(w-width)/2,y:(h-height)/2,width,height};
+}
 function drawArtwork(w,h){
- // The uploaded artwork contains two stacked town views. Render only the upper
- // clean view so the world canvas shows one continuous Pekan Seri Purnama map.
- const singleMapHeight=Math.floor(mapArtwork.height*0.53);
- ctx.drawImage(mapArtwork,0,0,mapArtwork.width,singleMapHeight,-w/2,-h/2,w,h);
+ // Preserve the complete original illustration without cropping or stretching.
+ const r=getArtworkRect(w,h);
+ ctx.fillStyle="#173b2d";ctx.fillRect(-w/2,-h/2,w,h);
+ ctx.drawImage(mapArtwork,-w/2+r.x,-h/2+r.y,r.width,r.height);
 }
 
 let zoom=1,offsetX=0,offsetY=0,selected=null;
@@ -101,9 +106,15 @@ function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0
  places.forEach(drawHouse);drawStall(70,-15);drawStall(145,-30);drawStall(220,-10);
  npcs.forEach(drawNpc);ctx.restore()}
 function hitTest(clientX,clientY){const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;
- if(artworkReady){const x=(clientX-r.left-w/2-offsetX)/zoom+w/2,y=(clientY-r.top-h/2-offsetY)/zoom+h/2;
-  for(const n of npcs){const nx=n.artX*w,ny=n.artY*h;if(Math.abs(x-nx)<24&&Math.abs(y-ny)<32)return n}
-  let best=null,bestD=Infinity;for(const o of artworkHotspots){const dx=x-o.x*w,dy=y-o.y*h,d=dx*dx+dy*dy;if(d<bestD&&d<(Math.min(w,h)*.075)**2){best=o;bestD=d}}return best}
+ if(artworkReady){
+  const x=(clientX-r.left-w/2-offsetX)/zoom+w/2,y=(clientY-r.top-h/2-offsetY)/zoom+h/2;
+  const art=getArtworkRect(w,h);
+  const ax=x-art.x,ay=y-art.y;
+  if(ax<0||ay<0||ax>art.width||ay>art.height)return null;
+  let best=null,bestD=Infinity;
+  for(const o of artworkHotspots){const dx=ax-o.x*art.width,dy=ay-o.y*art.height,d=dx*dx+dy*dy;if(d<bestD&&d<(Math.min(art.width,art.height)*.075)**2){best=o;bestD=d}}
+  return best
+ }
  let x=(clientX-r.left-w/2-offsetX)/zoom,y=(clientY-r.top-h/2-offsetY)/zoom;for(const o of [...npcs,...places]){let p=iso(o.x,o.y);if(Math.abs(x-p.x)<52&&Math.abs(y-p.y)<55)return o}return null}
 // MAGIKA uses tap-to-interact only: the world map is fixed and never draggable.
 canvas.addEventListener("pointerup",e=>{
