@@ -25,7 +25,7 @@
       heading:"Mencari Hasil Rimba",
       intro:"Di celah pepohon, terdapat herba dan kayu yang boleh dikutip.",
       verb:"Meredah rimba",
-      reward:()=>Math.random()<.6?({id:"herba",qty:1+Math.floor(Math.random()*2)}):({id:"kayu",qty:1+Math.floor(Math.random()*2)}),
+      reward:()=>{const roll=Math.random();return roll<.4?({id:"herba",qty:1+Math.floor(Math.random()*2)}):roll<.8?({id:"kayu",qty:1+Math.floor(Math.random()*2)}):({id:"batu",qty:1+Math.floor(Math.random()*2)})},
       energy:8
     }
   };
@@ -57,9 +57,9 @@
       updateEnergy();
       content.innerHTML=`
         <section class="gathering-result">
-          <div class="gathering-result-icon">${reward.id==="padi"?"🌾":reward.id==="keli"?"🐟":reward.id==="herba"?"🌿":"🪵"}</div>
+          <div class="gathering-result-icon">${reward.id==="padi"?"🌾":reward.id==="keli"?"🐟":reward.id==="herba"?"🌿":reward.id==="batu"?"🪨":"🪵"}</div>
           <h3>Berjaya diperoleh!</h3>
-          <p>${reward.qty} × ${esc(reward.id==="padi"?"Padi":reward.id==="keli"?"Ikan Keli":reward.id==="herba"?"Herba Hutan":"Kayu")}</p>
+          <p>${reward.qty} × ${esc(reward.id==="padi"?"Padi":reward.id==="keli"?"Ikan Keli":reward.id==="herba"?"Herba Hutan":reward.id==="batu"?"Batu Sungai":"Kayu")}</p>
           <small>Tenaga berbaki: ${energy}/100</small>
           <button class="action" id="gather-done">Selesai</button>
         </section>`;
