@@ -1,5 +1,5 @@
 (()=> {
-  const KEY="magika.rice-mill.v1",BATCH_TIME=180000,INPUT_PER_BATCH=5,SELL_PRICE=10;
+  const KEY="magika.rice-mill.v1",BATCH_TIME=180000,INPUT_PER_BATCH=5,SELL_PRICE=60;
   const modal=document.getElementById("modal"),title=document.getElementById("modal-title"),content=document.getElementById("modal-content");
   let state;try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!state||typeof state.remaining!=="number")state={remaining:0,endsAt:0};
