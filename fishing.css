@@ -10,7 +10,7 @@
 .fish-meter{position:relative;height:25px;margin:22px 3px 5px;overflow:hidden;border:2px solid #b99a5c;border-radius:8px;background:linear-gradient(90deg,#743d35,#183c2d 48%,#743d35)}
 .fish-target{position:absolute;left:43%;top:0;width:14%;height:100%;background:#d5b65c;box-shadow:0 0 12px #e5c46a99}
 .fish-marker{position:absolute;left:0;top:2px;width:7px;height:17px;border-radius:3px;background:#fff4c9;box-shadow:0 0 7px #fff;animation:fish-sweep 1.55s linear infinite alternate}
-@keyframes fish-sweep{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 90px))}}
+@keyframes fish-sweep{from{left:0}to{left:calc(100% - 7px)}}
 .fish-meter-labels{display:flex;justify-content:space-between;color:#b9aa87;font-size:9px}
 .fish-result{display:grid;justify-items:center;padding:14px 8px;color:#eadbb8;text-align:center}
 .fish-catch-icon{font-size:52px;filter:drop-shadow(0 4px 5px #0008)}
