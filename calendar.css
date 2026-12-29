@@ -1,0 +1,18 @@
+/* MAGIKA world calendar */
+.world-status{cursor:pointer}
+.world-status:focus-visible{outline:2px solid #fff0b7;outline-offset:3px}
+.calendar-panel{color:#eadbb8;font:12px/1.5 Georgia,"Times New Roman",serif;text-align:center}
+.calendar-ornament{color:#d7b767;font-size:20px;letter-spacing:8px}
+.calendar-panel h3{margin:4px 0;color:#f1d58e;font-size:18px}
+.calendar-season{color:#b8d29b;font-size:11px}
+.calendar-date{display:grid;justify-items:center;gap:2px;width:112px;margin:14px auto;padding:12px;border:2px solid #b99a5c;border-radius:12px;background:linear-gradient(145deg,#2b4430,#10251c);box-shadow:inset 0 0 0 2px #806b4244}
+.calendar-date strong{color:#f4d995;font-size:38px;line-height:1}
+.calendar-date span{color:#e7d7b2}.calendar-date small{color:#b9aa87}
+.calendar-panel>p{color:#cdbb91;font-size:10px}
+.calendar-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
+.calendar-months span{padding:6px 3px;border:1px solid #806b42;border-radius:6px;background:#10251c;color:#d8c69d;font-size:10px}
+.calendar-months span.current{border-color:#e6c777;background:#34442c;color:#fff0bd}
+.calendar-months small{display:block;color:#b9aa87;font-size:8px}
+.calendar-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.calendar-controls button{padding:9px 4px!important;font-size:10px}
+.calendar-note{display:block;margin-top:10px;color:#b9aa87;font-size:9px}
