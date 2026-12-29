@@ -1,0 +1,24 @@
+/* MAGIKA crafting workshop — parchment and emerald */
+.craft-ui{color:#eadbb8;font:12px/1.5 Georgia,"Times New Roman",serif}
+.craft-intro{margin:0 0 12px;color:#cdbb91;font-size:11px}
+.craft-layout{display:grid;grid-template-columns:minmax(105px,.85fr) minmax(0,1.15fr);gap:10px}
+.craft-list{display:flex;flex-direction:column;gap:6px;max-height:330px;overflow:auto;padding-right:2px}
+.craft-recipe{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:2px 7px;text-align:left;padding:8px 7px;border:1px solid #77613e;border-radius:8px;background:linear-gradient(140deg,#20392b,#102219);color:#eadbb8}
+.craft-recipe.selected{border-color:#e3c47b;background:linear-gradient(140deg,#3a4730,#18271d);box-shadow:inset 0 0 0 1px #d8b76b45}
+.craft-recipe-icon{grid-row:span 2;font-size:22px;text-align:center}
+.craft-recipe-name{font-size:10px;font-weight:bold}
+.craft-recipe-status{font-size:8px;color:#b9aa87}
+.craft-recipe:has(.craft-recipe-status){min-height:54px}
+.craft-detail{padding:11px 9px;border:1px solid #a0804b;border-radius:9px;background:linear-gradient(145deg,#20392b,#0e2118);text-align:center;min-width:0}
+.craft-art{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 7px;border:2px solid #d1ad68;border-radius:10px;background:#0b1b14;font-size:34px;box-shadow:inset 0 0 0 2px #d1ad6825}
+.craft-detail h3{margin:3px 0;color:#f3d995;font-size:14px}
+.craft-rarity{font-size:9px}.craft-detail>p{min-height:44px;margin:7px 0;color:#cdbb91;font-size:10px}
+.craft-detail h4{margin:9px 0 5px;text-align:left;color:#e9cf91;font-size:10px}
+.craft-costs{display:grid;gap:5px}
+.craft-cost{display:flex;justify-content:space-between;gap:4px;padding:5px 6px;border:1px solid #77613e66;border-radius:5px;background:#0b1b14;color:#d8c69d;font-size:9px}
+.craft-cost b.enough{color:#9ac58d}.craft-cost b.short{color:#df927f}
+.craft-button{width:100%;margin-top:10px;padding:9px!important}.craft-button:disabled{opacity:.4}
+.craft-footnote{margin:10px 0 0;text-align:center;color:#b9aa87;font-size:9px}
+.craft-success{display:grid;justify-items:center;padding:18px 8px;text-align:center;color:#eadbb8}
+.craft-success>div{font-size:48px}.craft-success h3{margin:8px 0 3px;color:#f3d995;font-size:17px}.craft-success p{margin:0 0 7px;font-size:14px}.craft-success small{color:#cdbb91}.craft-success button{margin-top:16px;min-width:170px}
+@media(max-width:440px){.craft-layout{grid-template-columns:1fr}.craft-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:170px}.craft-recipe{min-height:54px}}
