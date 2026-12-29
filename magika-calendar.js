@@ -41,5 +41,18 @@
   const status=document.querySelector(".world-status");
   if(status){status.setAttribute("role","button");status.setAttribute("tabindex","0");status.setAttribute("aria-label","Buka kalendar dunia");status.addEventListener("click",openPanel);status.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPanel();}});}
   window.MagikaCalendar={get:snapshot,advanceTime,advanceDay,onChange(fn){listeners.add(fn);return()=>listeners.delete(fn);},open:openPanel,months:months.map(x=>({...x})),weekdays:[...weekdays]};
+  // Fast simulation: 1 real minute advances 10 MAGIKA minutes.
+  // A game minute therefore passes every 6 real seconds while the page is open.
+  const REAL_MS_PER_GAME_MINUTE=6000;
+  let lastRealTick=Date.now(),realRemainder=0;
+  setInterval(()=>{
+    const now=Date.now();
+    const elapsed=Math.max(0,now-lastRealTick);
+    lastRealTick=now;
+    realRemainder+=elapsed;
+    const minutes=Math.floor(realRemainder/REAL_MS_PER_GAME_MINUTE);
+    realRemainder%=REAL_MS_PER_GAME_MINUTE;
+    if(minutes>0)advanceTime(minutes);
+  },1000);
   renderHud();
 })();
