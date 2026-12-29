@@ -41,7 +41,7 @@
     content.innerHTML=`<section class="farm-notice"><div>🌾</div><h3>${esc(head)}</h3><p>${esc(body)}</p><button type="button" class="action" id="farm-return">Kembali ke sawah</button></section>`;
     document.getElementById("farm-return").addEventListener("click",render);
   }
-  function openFarm(){window.MagikaNotifications?.markSeen?.("Ladang");title.textContent="Ladang Seri Purnama";render();modal.classList.remove("hidden");}
+  function openFarm(){window.MagikaNotifications?.markSeen?.("Ladang");title.textContent="Ladang Seri Purnama";render();modal.classList.remove("hidden");window.MagikaJournal?.visit?.("Ladang");}
   document.getElementById("interaction-action").addEventListener("click",e=>{
     if(document.getElementById("interaction-title")?.textContent?.trim()!=="Ladang")return;
     e.preventDefault();e.stopImmediatePropagation();openFarm();
