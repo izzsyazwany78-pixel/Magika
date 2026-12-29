@@ -13,7 +13,7 @@
     while(state.remaining>0&&state.endsAt>0&&now>=state.endsAt){
       state.remaining--;state.endsAt+=BATCH_TIME;
       if(!inv()?.add?.("beras",1)){state.remaining=0;state.endsAt=0;message="Ruang simpanan tidak dapat dikemas kini. Sila semak Beg Simpanan.";break;}
-      changed=true;
+      changed=true;window.MagikaXP?.award?.(10,"Memproses beras di kilang");
     }
     if(state.remaining<=0){state.remaining=0;state.endsAt=0;if(changed){message="Beras telah siap diproses dan dimasukkan ke dalam Beg Simpanan.";window.MagikaNotifications?.add?.("Kilang","rice-mill-ready-"+Date.now(),"Beras selesai diproses");}}
     if(changed||state.remaining===0)save();
