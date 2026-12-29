@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="post-office.css?v=post-6">
   <link rel="stylesheet" href="mill.css?v=mill-1">
   <link rel="stylesheet" href="tutorial.css?v=tutorial-1">
+  <link rel="stylesheet" href="journal.css?v=journal-1">
 </head>
 <body>
   <section class="onboarding" id="onboarding" aria-live="polite">
@@ -74,25 +75,26 @@
     </footer>
   </main>
   <div class="modal hidden" id="modal" role="dialog" aria-modal="true"><section class="modal-panel"><button class="close" id="modal-close">×</button><div class="modal-kicker">MAGIKA · SERI MAHKOTA</div><h2 id="modal-title"></h2><div id="modal-content"></div></section></div>
-  <script src="magika-tutorial.js?v=tutorial-1"></script>
+  <script src="magika-journal.js?v=journal-1"></script>
+  <script src="magika-tutorial.js?v=tutorial-2"></script>
   <script src="magika-onboarding.js?v=onboarding-4"></script>
   <script src="magika-xp.js?v=xp-1"></script>
   <script src="magika-buildings.js?v=xp-2"></script>
   <script src="magika-notifications.js?v=notify-1"></script>
   <script src="magika-inventory.js?v=inventory-4"></script>
-  <script src="magika-gathering.js?v=xp-1"></script>
+  <script src="magika-gathering.js?v=journal-1"></script>
   <script src="magika-economy.js?v=economy-2"></script>
   <script src="magika-health.js?v=health-1"></script>
   <script src="magika-clinic.js?v=clinic-1"></script>
   <script src="magika-food-shop.js?v=food-1"></script>
   <script src="magika-market.js?v=market-1"></script>
-  <script src="magika-crafting.js?v=xp-1"></script>
-  <script src="magika-fishing.js?v=xp-1"></script>
+  <script src="magika-crafting.js?v=journal-1"></script>
+  <script src="magika-fishing.js?v=journal-1"></script>
   <script src="magika-calendar.js?v=fast-time-2"></script>
   <script src="magika-town-hall.js?v=xp-1"></script>
-  <script src="magika-post-office.js?v=notify-1"></script>
+  <script src="magika-post-office.js?v=journal-1"></script>
   <script src="magika-rest.js?v=rest-1"></script>
-  <script src="magika-farming.js?v=xp-1"></script>
+  <script src="magika-farming.js?v=journal-1"></script>
   <script src="magika-mill.js?v=xp-1"></script>
   <script>
     (()=>{const card=document.getElementById("quest-card"),toggle=document.getElementById("journal-toggle");if(!card||!toggle)return;toggle.addEventListener("click",()=>{const closed=card.classList.toggle("journal-hidden");toggle.setAttribute("aria-expanded",String(!closed));toggle.textContent=closed?"✦ Jurnal":"Tutup jurnal";toggle.classList.toggle("is-closed",closed);});})();
