@@ -2,7 +2,7 @@ const canvas=document.getElementById("world"),ctx=canvas.getContext("2d");
 
 // Illustrated map layer: upload the approved clean background to this exact path.
 const mapArtwork=new Image();
-mapArtwork.src="assets/pekan-seri-purnama.webp?v=mapfix2";
+mapArtwork.src="assets/pekan-seri-purnama.webp?v=singlemap-199065a";
 let artworkReady=false;
 mapArtwork.onload=()=>{artworkReady=true;draw()};
 mapArtwork.onerror=()=>{artworkReady=false;draw()};
