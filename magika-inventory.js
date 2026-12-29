@@ -134,10 +134,10 @@
   }
   function detailMarkup(item,stack){
     return `<aside class="inv-detail">
-      <div class="inv-detail-art rarity-${item.rarity}"><span>${item.icon}</span></div>
+      <div class="inv-detail-art rarity-${item.rarity} ${item.icon?"has-icon":"name-only"}">${item.icon?`<span>${item.icon}</span>`:`<strong>${esc(item.name)}</strong>`}</div>
       <div class="inv-detail-copy"><div class="inv-detail-top"><strong>${esc(item.name)}</strong><span class="inv-rarity-label rarity-text-${item.rarity}">${rarityNames[item.rarity]}</span></div>
         <p>${esc(item.description)}</p><small>Jumlah dimiliki: <b>×${stack.qty}</b></small>
-        <div class="inv-actions">${["ubat_herba","ramuan_tenaga","tonik_kesihatan","air_penguat","ramuan_adiwira"].includes(stack.id)?'<button type="button" data-inv-action="use">Gunakan</button>':""}<button type="button" data-inv-action="split" ${stack.qty<2?"disabled":""}>Asingkan</button><button type="button" class="danger" data-inv-action="drop">Buang 1</button></div>
+        <div class="inv-actions">${["ubat_herba","ramuan_tenaga","tonik_kesihatan","air_penguat","ramuan_adiwira","nasi_lemak","nasi_ulam","nasi_dagang","lemang","pulut_panggang","kuih_seri_muka","bubur_lambuk","air_nira","air_sirap_selaseh","air_pegaga"].includes(stack.id)?'<button type="button" data-inv-action="use">Gunakan</button>':""}<button type="button" data-inv-action="split" ${stack.qty<2?"disabled":""}>Asingkan</button><button type="button" class="danger" data-inv-action="drop">Buang 1</button></div>
       </div>
     </aside>`;
   }
