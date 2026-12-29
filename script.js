@@ -27,16 +27,12 @@ function getArtworkRect(w,h){
  return {x:(w-width)/2,y:(h-height)/2,width,height};
 }
 function getArtworkRect(w,h){
- const scale=Math.min(w/mapArtwork.width,h/mapArtwork.height);
- const width=mapArtwork.width*scale,height=mapArtwork.height*scale;
- return {x:(w-width)/2,y:(h-height)/2,width,height};
+ // Fill the entire game viewport edge-to-edge; keep hotspot coordinates aligned.
+ return {x:0,y:0,width:w,height:h};
 }
 function drawArtwork(w,h){
- // Show the one complete uploaded map. Never crop or repeat the artwork.
- const r=getArtworkRect(w,h);
- ctx.fillStyle="#173b2d";
- ctx.fillRect(-w/2,-h/2,w,h);
- ctx.drawImage(mapArtwork,-w/2+r.x,-h/2+r.y,r.width,r.height);
+ // One map, stretched to fill the full available world area (no side gutters).
+ ctx.drawImage(mapArtwork,-w/2,-h/2,w,h);
 }
 
 let zoom=1,offsetX=0,offsetY=0,selected=null;
