@@ -28,7 +28,7 @@
       const bonus=Math.random()<.25?1:0;
       if(bonus)inventory.add("benih_padi",bonus);
       plots[i]=empty();save();
-      showNotice("Hasil tuaian diperoleh",`Kau menuai ${amount} Padi${bonus?" dan menemui 1 Benih Padi":""}.`);
+      render();
       return;
     }else if(!p.watered){p.watered=true;}
     save();render();
