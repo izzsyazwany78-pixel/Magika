@@ -156,3 +156,29 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
  .main-menu span{font-size:6px!important}
  .hint{bottom:72px!important}
 }
+
+
+/* Half-size bottom HUD requested: compact controls and vitals. */
+.bottom-hud{left:12px!important;right:12px!important;bottom:7px!important;gap:7px!important}
+.vitals{width:min(165px,12vw)!important;height:42px!important;min-height:42px!important;padding:4px 6px!important;gap:4px!important;border-radius:9px!important}
+.vitals>div{grid-template-columns:36px 1fr!important;gap:4px!important}
+.vitals span{font-size:8px!important}
+.meter{height:5px!important}
+.main-menu{height:42px!important;min-height:42px!important;max-height:42px!important;gap:3px!important}
+.main-menu button{height:42px!important;min-height:42px!important;max-height:42px!important;padding:2px!important;gap:1px!important;border-radius:8px!important}
+.main-menu button:before{inset:2px!important;border-radius:6px!important}
+.main-menu svg{width:13px!important;height:13px!important}
+.main-menu span{font-size:7px!important;line-height:1!important}
+.hint{bottom:52px!important}
+@media(max-width:700px){
+ .bottom-hud{left:5px!important;right:5px!important;gap:3px!important}
+ .vitals{width:78px!important;height:32px!important;min-height:32px!important;padding:3px!important;gap:2px!important}
+ .vitals>div{grid-template-columns:1fr!important;gap:0!important}
+ .vitals span{font-size:6px!important}
+ .meter{height:4px!important}
+ .main-menu{height:32px!important;min-height:32px!important;max-height:32px!important;gap:1px!important}
+ .main-menu button{height:32px!important;min-height:32px!important;max-height:32px!important;padding:1px!important}
+ .main-menu svg{width:10px!important;height:10px!important}
+ .main-menu span{font-size:5px!important}
+ .hint{bottom:39px!important}
+}
