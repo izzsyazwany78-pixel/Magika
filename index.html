@@ -17,6 +17,19 @@
     </header>
     <section class="world-frame">
       <img id="map-artwork" src="assets/pekan-seri-purnama-single.webp" alt="" draggable="false"><canvas id="world" aria-label="Peta interaktif Pekan Seri Purnama"></canvas>
+      <div class="building-hotspots" id="building-hotspots" aria-label="Bangunan interaktif">
+        <button class="building-button" style="--x:35%;--y:22%" data-building="Dewan Pekan" data-desc="Balai pertemuan dan tempat pengumuman rasmi pekan."><span>🏛</span>Dewan Pekan</button>
+        <button class="building-button" style="--x:72%;--y:20%" data-building="Ladang" data-desc="Kawasan tanaman dan hasil pertanian penduduk."><span>🌾</span>Ladang</button>
+        <button class="building-button" style="--x:63%;--y:36%" data-building="Pasar Seri Purnama" data-desc="Pasar pekan yang menjual hasil tani, makanan dan barangan dari kota."><span>🛒</span>Pasar Seri Purnama</button>
+        <button class="building-button" style="--x:84%;--y:36%" data-building="Kilang" data-desc="Kawasan pemprosesan hasil dan barangan pekan."><span>⚙</span>Kilang</button>
+        <button class="building-button" style="--x:12%;--y:45%" data-building="Kedai Runcit" data-desc="Mak Timah menjual benih, makanan dan barang keperluan."><span>🏪</span>Kedai Runcit</button>
+        <button class="building-button" style="--x:37%;--y:45%" data-building="Klinik" data-desc="Tempat mendapatkan rawatan dan memulihkan kesihatan."><span>✚</span>Klinik</button>
+        <button class="building-button" style="--x:29%;--y:50%" data-building="Kedai Tukang" data-desc="Bengkel tukang besi. Pak Pandai menerima kerja membaiki perkakas."><span>⚒</span>Kedai Tukang</button>
+        <button class="building-button" style="--x:70%;--y:52%" data-building="Kedai Makan" data-desc="Tempat penduduk menikmati hidangan dan minuman tempatan."><span>🍲</span>Kedai Makan</button>
+        <button class="building-button" style="--x:13%;--y:70%" data-building="Jeti" data-desc="Tempat nelayan berlabuh dan membawa hasil tangkapan."><span>⚓</span>Jeti</button>
+        <button class="building-button" style="--x:40%;--y:68%" data-building="Balai Pos" data-desc="Tempat menerima kiriman dan khabar dari luar pekan."><span>✉</span>Balai Pos</button>
+        <button class="building-button" style="--x:78%;--y:72%" data-building="Rumah Pemain" data-desc="Rumah kayu milikmu. Beberapa bahagian masih perlu dibaiki."><span>⌂</span>Rumah Pemain</button>
+      </div>
       <div class="location-label"><small>KERAJAAN SERI MAHKOTA</small><strong>Pekan Seri Purnama</strong></div>
       <div class="map-controls"><button id="zoom-out" aria-label="Zum keluar">−</button><button id="zoom-in" aria-label="Zum masuk">+</button><button id="reset-view" aria-label="Tetapkan paparan">⌖</button></div>
       <div class="quest-card"><small>✦ MISI UTAMA</small><strong>Kehidupan Baharu</strong><p>Terokai pekan dan kenali penduduknya.</p><button data-panel="Jurnal">Lihat jurnal</button></div>
@@ -37,6 +50,6 @@
     </footer>
   </main>
   <div class="modal hidden" id="modal" role="dialog" aria-modal="true"><section class="modal-panel"><button class="close" id="modal-close">×</button><div class="modal-kicker">MAGIKA · SERI MAHKOTA</div><h2 id="modal-title"></h2><div id="modal-content"></div></section></div>
-  <script src="magika-interaction-clean-05ab65bf.js?v=05ab65bf"></script>
+  <script src="magika-buildings.js?v=buildings-1"></script>
 </body>
 </html>

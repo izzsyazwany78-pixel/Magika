@@ -8,6 +8,13 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .game-shell{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#315b43}
 .world-frame{position:absolute;inset:0;margin:0;overflow:hidden;border:0;border-radius:0;background:#6f9568}
 #map-artwork{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}#world{position:absolute;inset:0;display:block;width:100%;height:100%;background:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+
+.building-hotspots{position:absolute;inset:0;z-index:2;pointer-events:none;transform-origin:50% 50%}
+.building-button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;max-width:190px;padding:5px 11px 5px 5px;border:2px solid #e8c879;border-radius:24px;background:linear-gradient(180deg,#25332a,#08130f);box-shadow:inset 0 0 0 1px #765628,0 3px 9px #000b;color:#fff0cb;font:bold 12px Georgia,serif;white-space:nowrap;text-shadow:0 1px 2px #000;pointer-events:auto}
+.building-button:before{content:"";position:absolute;inset:2px;border:1px solid #9b783b;border-radius:20px;pointer-events:none}
+.building-button span{position:relative;z-index:1;flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;border:2px solid #e8c879;border-radius:50%;background:radial-gradient(circle,#755b2d,#1a2118);font-size:15px}
+.building-button:active{transform:translate(-50%,-50%) scale(.96);filter:brightness(1.2)}
+.building-button:focus-visible{outline:3px solid #fff0b7;outline-offset:3px}
 .top-hud{position:absolute;z-index:3;top:8px;left:10px;right:10px;display:grid;grid-template-columns:minmax(230px,1fr) minmax(300px,1.3fr) auto 46px;align-items:start;gap:12px;padding:0;background:none;border:0;box-shadow:none;pointer-events:none}
 .top-hud>*{pointer-events:auto}
 .identity,.world-status,.wallet,.hud-button,.quest-card,.vitals,.main-menu button,.map-controls button{
@@ -27,12 +34,12 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .location-label{position:absolute;z-index:2;top:82px;left:50%;transform:translateX(-50%);padding:7px 20px;background:linear-gradient(#1b2c25,#09140f);border:2px solid var(--gold);outline:1px solid #503918;border-radius:10px 18px 10px 18px;box-shadow:inset 0 0 0 2px #6d5125,0 3px 9px #0008;text-align:center;white-space:nowrap}
 .location-label small{display:none}
 .location-label strong{font-size:clamp(13px,1.5vw,19px);color:#ffe29a}
-.quest-card{position:absolute;left:10px;top:22%;width:min(205px,19vw);padding:9px 11px;border-radius:8px 15px 8px 15px}
+.quest-card{z-index:3;position:absolute;left:10px;top:22%;width:min(205px,19vw);padding:9px 11px;border-radius:8px 15px 8px 15px}
 .quest-card small,.interaction-card small{font-size:11px;letter-spacing:1.1px;color:#f2cf7d}
 .quest-card strong{display:block;margin-top:8px;font-size:clamp(13px,1.25vw,17px);color:#fff0d0}
 .quest-card p,.interaction-card p{font:clamp(10px,1vw,12px)/1.4 Georgia,serif;color:#f2e5c7}
 .quest-card button,.interaction-card>button:last-child{border:1px solid #f4d98e;background:linear-gradient(#e5c477,#a77b36);color:#211a0e;border-radius:5px;padding:6px 10px;font:bold 11px Georgia,serif}
-.map-controls{position:absolute;right:14px;top:25%;display:grid;gap:7px}
+.map-controls{z-index:3;position:absolute;right:14px;top:25%;display:grid;gap:7px}
 .map-controls button{width:34px;height:34px;border-radius:50%;font-size:21px;color:#f7dc98}
 .hint{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);padding:6px 12px;border:1px solid #c4a15c;border-radius:15px;background:#101d19dc;color:#f7e6bd;font:10px Arial,sans-serif;white-space:nowrap}
 .interaction-card{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,80%);padding:18px;background:linear-gradient(#27352b,#0c1712);border:3px double var(--gold);border-radius:12px;box-shadow:0 8px 28px #000b}
