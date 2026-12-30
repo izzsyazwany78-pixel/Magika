@@ -20,3 +20,14 @@
 #modal .modal-panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 #modal-content{min-height:0}
 #modal-content .journal-list{max-height:none;overflow:visible;touch-action:auto}
+
+/* Sidebar mission reminder: show one active daily mission at a time */
+.quest-card{padding:10px 12px!important}
+.quest-card .journal-panel-progress{height:5px;margin:8px 0 6px;border-radius:6px;background:#c5c0a7;overflow:hidden}
+.quest-card .journal-panel-progress i{display:block;height:100%;background:#d9b65f}
+.quest-card .journal-panel-count{font-size:10px;color:#e5d29f;margin-bottom:7px}
+.quest-card .journal-panel-remind{display:block;margin-top:8px;line-height:1.35;color:#d9c99e;letter-spacing:0;font-size:9px}
+.quest-card .journal-panel-daily{font-size:10px;line-height:1.4}
+.journal-toggle{left:10px!important;top:calc(22% - 25px)!important;width:26px!important;height:26px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;font: bold 18px Georgia,serif!important;line-height:1!important}
+.journal-toggle.is-closed{transform:rotate(180deg)}
+@media(max-width:700px){.journal-toggle{left:6px!important;top:calc(22% - 23px)!important}}
