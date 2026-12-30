@@ -68,3 +68,19 @@
 #modal.world-map-open .wm-node-icon{font-size:11px!important;line-height:1}
 #modal.world-map-open .wm-node b{font-size:10px!important;line-height:1.05}
 #modal.world-map-open .wm-node small{font-size:7px!important;line-height:1}
+
+/* Refine atlas scale and align kingdom markers with the illustrated regions */
+#modal.world-map-open .wm-map-art{
+ background-size:92% 92%!important;
+ background-position:56% 50%!important;
+ background-repeat:no-repeat!important;
+ background-color:#0d3940!important;
+}
+#modal.world-map-open .wm-node[data-realm="pekan"]{
+ --x:42%!important;
+ --y:76%!important;
+}
+#modal.world-map-open .wm-node[data-realm="seri-mahkota"]{
+ --x:43%!important;
+ --y:43%!important;
+}
