@@ -53,15 +53,15 @@
   const status=document.querySelector(".world-status");
   if(status){const b=status.querySelector("b");if(b)b.textContent=isCity?"KOTA SERI MAHKOTA":"PEKAN SERI PURNAMA";}
   const art=document.getElementById("map-artwork");
-  if(art){art.src=isCity?"assets/kota-seri-mahkota.webp":"assets/pekan-seri-purnama-single.webp";art.alt=isCity?"Peta Kota Seri Mahkota":"Peta Pekan Seri Purnama";}
+  if(art){art.src=isCity?"assets/world-map/kota-seri-mahkota.webp":"assets/pekan-seri-purnama-single.webp";art.alt=isCity?"Peta Kota Seri Mahkota":"Peta Pekan Seri Purnama";}
   const layer=document.getElementById("building-hotspots");
   if(layer){
    if(isCity){layer.innerHTML=[
     ["Istana Kencana",50,20,"Kediaman Sultan Arman Shah dan Sultanah Seri Melur."],
-    ["Rumah Hang Tuah",23,40,"Kediaman Laksamana Hang Tuah."],
-    ["Rumah Bawang Putih & Bawang Merah",22,69,"Kediaman dua saudari dan lokasi storyline mereka."],
-    ["Pasar Seri Mahkota",51,62,"Pasar utama dengan kategori barangan yang lebih luas."],
-    ["Makmal Alchemy",78,48,"Tempat mempelajari resipi, menghasilkan ramuan dan bereksperimen."],
+    ["Rumah Hang Tuah",20,40,"Kediaman Laksamana Hang Tuah."],
+    ["Rumah Bawang Putih & Bawang Merah",19,69,"Kediaman dua saudari dan lokasi storyline mereka."],
+    ["Pasar Seri Mahkota",51,61,"Pasar utama dengan kategori barangan yang lebih luas."],
+    ["Makmal Alchemy",78,49,"Tempat mempelajari resipi, menghasilkan ramuan dan bereksperimen."],
     ["Gunung Ledang",82,18,"Kawasan quest Puteri Gunung Ledang."]
    ].map(x=>'<button class="building-button" style="--x:'+x[1]+'%;--y:'+x[2]+'%" data-building="'+esc(x[0])+'" data-desc="'+esc(x[3])+'"><span>✦</span>'+esc(x[0])+'</button>').join("");}
    else if(!layer.querySelector('[data-building="Pasar Seri Purnama"]')){layer.innerHTML=[
