@@ -61,7 +61,7 @@ function renderCashier(){
   for(const x of customer.cart){stock[b.id][x.id]-=x.qty}
   accounts[b.id]=money(b.id)+customer.total;save();cashSave();
   receiptMessage="Betul! Transaksi berjaya. "+customer.total+" S dimasukkan ke akaun kedai.";receiptGood=true;
-  const feedback=document.createElement("p");feedback.className="cashier-feedback good";feedback.textContent=receiptMessage;content.querySelector(".cashier-panel")?.appendChild(feedback);
+  const feedback=document.createElement("p");feedback.className="cashier-feedback good";feedback.textContent=receiptMessage;const tip=content.querySelector(".cashier-tip");if(tip)tip.replaceWith(feedback);else content.querySelector(".cashier-right")?.appendChild(feedback);
   const account=content.querySelector(".cashier-account strong");if(account)account.textContent=money(b.id).toLocaleString("en-US")+" S";
   const field=content.querySelector("#cashier-change-input");if(field)field.disabled=true;
   const button=content.querySelector("#cashier-submit");if(button){const next=button.cloneNode(true);next.textContent="Pelanggan seterusnya";button.replaceWith(next);next.onclick=()=>{createCustomer(b);renderCashier()}}
