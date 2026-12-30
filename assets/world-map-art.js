@@ -1,0 +1,1 @@
+window.MAGIKA_WORLD_MAP_IMAGE="data:image/webp;base64,%%B64%%";
