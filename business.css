@@ -89,3 +89,28 @@
  #modal.cashier-mode .cashier-keypad button{height:25px;min-height:24px}
  #modal.cashier-mode .cashier-submit{height:29px;min-height:29px}
 }
+
+/* Cashier action visibility fix: reserve a dedicated bottom row for confirmation */
+#modal.cashier-mode .modal-panel{width:min(760px,90vw)!important;height:min(620px,92dvh)!important;max-height:92dvh!important;padding:8px 10px!important}
+#modal.cashier-mode #modal-content{display:grid!important;grid-template-rows:30px minmax(0,1fr)!important;gap:5px!important}
+#modal.cashier-mode .cashier-screen-head{min-height:0!important;margin:0!important}
+#modal.cashier-mode .cashier-panel{height:100%!important;box-sizing:border-box!important;grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important;grid-template-rows:22px minmax(0,1fr)!important;gap:5px 8px!important;padding:7px!important}
+#modal.cashier-mode .cashier-left{overflow:hidden!important}
+#modal.cashier-mode .cashier-right{display:grid!important;grid-template-rows:auto auto auto 1fr auto auto!important;align-content:stretch!important;gap:5px!important;overflow:visible!important}
+#modal.cashier-mode .cashier-payment{display:grid!important;grid-template-columns:1fr 1fr!important;margin:0!important}
+#modal.cashier-mode .cashier-payment>div{padding:5px!important}
+#modal.cashier-mode .cashier-payment strong{font-size:15px!important}
+#modal.cashier-mode .cashier-input-label{margin:0!important;line-height:1.1!important}
+#modal.cashier-mode .cashier-input{height:29px!important;min-height:29px!important;padding:3px 7px!important}
+#modal.cashier-mode .cashier-keypad{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(22px,1fr))!important;gap:3px!important;margin:0!important;min-height:0!important}
+#modal.cashier-mode .cashier-keypad button{height:100%!important;min-height:22px!important;padding:0!important;font-size:13px!important}
+#modal.cashier-mode .cashier-submit{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:3!important;width:100%!important;height:32px!important;min-height:32px!important;margin:0!important;padding:4px!important;font-size:12px!important}
+#modal.cashier-mode .cashier-feedback{margin:0!important;padding:4px 6px!important;font-size:9px!important;line-height:1.15!important}
+#modal.cashier-mode .cashier-tip{display:none!important}
+@media(max-height:520px){
+ #modal.cashier-mode .modal-panel{height:96dvh!important;max-height:96dvh!important}
+ #modal.cashier-mode #modal-content{grid-template-rows:25px minmax(0,1fr)!important}
+ #modal.cashier-mode .cashier-panel{padding:5px!important;gap:3px 6px!important}
+ #modal.cashier-mode .cashier-right{gap:3px!important}
+ #modal.cashier-mode .cashier-submit{height:27px!important;min-height:27px!important}
+}
