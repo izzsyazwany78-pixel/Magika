@@ -17,6 +17,7 @@
   function sleep(){
     if(!window.MagikaCalendar||!window.MagikaEnergy)return;
     window.MagikaJournal?.visit?.("Rumah Pemain");
+    const report=window.MagikaDailyReport?.finish?.()||{};
     window.MagikaCalendar.advanceDay();
     const before=energy();
     window.MagikaEnergy.restore(100);
