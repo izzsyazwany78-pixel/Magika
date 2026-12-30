@@ -364,3 +364,12 @@ body.game-started .game-shell{visibility:visible}
 .on-actions{justify-content:center}
 .on-actions .on-btn{min-width:min(100%,300px)}
 @media(orientation:landscape){.onboarding-wrap{width:min(94vw,1100px)}.onboarding-content{padding:clamp(12px,2vw,28px)}}
+
+/* Five-second landscape arrival transition after character confirmation */
+.on-loading-five{height:5px;max-width:420px;margin:24px auto 8px}
+.on-loading-five i{width:0;animation:on-loading-progress 5s linear forwards}
+@media(orientation:landscape){
+ .onboarding-wrap{width:min(94vw,1100px);max-height:94vh}
+ .onboarding-content{display:flex;flex-direction:column;justify-content:center;min-height:0;max-height:calc(94vh - 120px);overflow:hidden}
+ .on-loading-seal{width:clamp(54px,9vh,76px);height:clamp(54px,9vh,76px);font-size:clamp(30px,5vh,42px);margin:10px auto}
+}
