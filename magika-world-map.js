@@ -45,7 +45,7 @@
  function travel(){
   if(selected==="seri-mahkota"&&!cityUnlocked())return;
   if(!["pekan","seri-mahkota"].includes(selected))return;
-  if(selected==="seri-mahkota"&&window.MagikaCityPrologue){window.MagikaCityPrologue.transition(()=>{saveActive(selected);applyWorld();close()});return;}
+  if(selected==="seri-mahkota"&&window.MagikaCityPrologue){window.MagikaCityPrologue.transition(()=>{saveActive(selected);applyWorld();close();window.MagikaHangTuahStory?.onCityEntered?.()});return;}
   saveActive(selected);applyWorld();close();
  }
  function applyWorld(){
