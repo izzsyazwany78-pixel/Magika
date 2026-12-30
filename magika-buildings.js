@@ -156,7 +156,7 @@ document.querySelectorAll(".building-button").forEach(button=>button.addEventLis
 }));
 document.getElementById("zoom-in").onclick=()=>{zoom=Math.min(2.4,zoom+.15);clampPan();draw()};document.getElementById("zoom-out").onclick=()=>{zoom=Math.max(.65,zoom-.15);clampPan();draw()};document.getElementById("reset-view").onclick=()=>{zoom=1;offsetX=offsetY=0;draw()};
 document.getElementById("interaction-close").onclick=()=>document.getElementById("interaction").classList.add("hidden");
-document.getElementById("interaction-action").onclick=()=>{if(selected)openPanel(selected.name,selected.desc);document.getElementById("interaction").classList.add("hidden")};
+document.getElementById("interaction-action").onclick=()=>{const handled=selected&&window.MagikaHangTuahStory?.interact?.(selected.name);if(!handled&&selected)openPanel(selected.name,selected.desc);document.getElementById("interaction").classList.add("hidden")};
 const modal=document.getElementById("modal");
 // Closing any location menu also dismisses its interaction card and clears selection.
 const interactionCard=document.getElementById("interaction");
