@@ -126,3 +126,17 @@
   background-position:right center!important;
  }
 }
+
+/* Travel route from Pekan Seri Purnama to Kota Seri Mahkota */
+#modal.world-map-open .wm-route{
+ left:35.5%!important;
+ top:43%!important;
+ width:0!important;
+ height:18%!important;
+ border-top:0!important;
+ border-left:5px dotted #f8d36b!important;
+ border-radius:0!important;
+ transform:rotate(12deg)!important;
+ transform-origin:top center!important;
+ filter:drop-shadow(0 1px 2px #1a251a);
+}
