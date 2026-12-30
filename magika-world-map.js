@@ -5,12 +5,12 @@
  const realms=[
   {id:"pekan",name:"Pekan Seri Purnama",kingdom:"Kerajaan Seri Mahkota",desc:"Tempat permulaan pengembaraanmu.",open:true,x:28,y:70,icon:"⌂"},
   {id:"seri-mahkota",name:"Kota Seri Mahkota",kingdom:"Kerajaan Seri Mahkota",desc:"Ibu kota kerajaan dan pusat pemerintahan, perdagangan serta urusan diraja.",open:false,level:5,letter:true,x:40,y:40,icon:"♛"},
-  {id:"ardanor",name:"Kerajaan Ardanor",desc:"Wilayah pergunungan bersalji dan kota purba di utara.",x:57,y:14},
-  {id:"elarindel",name:"Kerajaan Elarindel",desc:"Tanah hutan ungu, bunian dan pohon-pohon purba.",x:81,y:22},
-  {id:"sylvaran",name:"Kerajaan Sylvaran",desc:"Rimba luas yang dipenuhi sungai dan makhluk alam.",x:64,y:48},
-  {id:"drakazul",name:"Kerajaan Drakazul",desc:"Wilayah gunung berapi, naga dan logam berharga.",x:91,y:48},
-  {id:"varunath",name:"Kerajaan Varunath",desc:"Kerajaan gurun berbatu dan kota-kota perdagangan.",x:56,y:80},
-  {id:"lunafae",name:"Kerajaan Lunafae",desc:"Wilayah air terjun, kristal dan cahaya bulan.",x:81,y:77}
+  {id:"nur-kayangan",name:"Kerajaan Nur Kayangan",desc:"Wilayah kayangan yang diselubungi cahaya, awan tinggi dan rahsia purba.",x:57,y:14,icon:"✧"},
+  {id:"teluk-sri-bayu",name:"Kerajaan Teluk Sri Bayu",desc:"Negeri pesisir dengan teluk luas, pelabuhan dan kehidupan maritim.",x:81,y:22,icon:"⚓"},
+  {id:"api-naga",name:"Kerajaan Api Naga",desc:"Wilayah gunung berapi, naga dan logam berharga.",x:64,y:48,icon:"♨"},
+  {id:"awan-kencana",name:"Kerajaan Awan Kencana",desc:"Tanah tinggi yang megah, disinari cahaya keemasan di balik awan.",x:91,y:48,icon:"☁"},
+  {id:"bayang-sakti",name:"Kerajaan Bayang Sakti",desc:"Wilayah misteri yang menyimpan ilmu lama dan kuasa tersembunyi.",x:56,y:80,icon:"☾"},
+  {id:"taman-indera",name:"Kerajaan Taman Indera",desc:"Negeri taman indah yang kaya dengan flora, fauna dan keajaiban alam.",x:81,y:77,icon:"❀"}
  ];
  let selected="pekan",active=loadActive();
  function loadActive(){try{return localStorage.getItem(KEY)==="seri-mahkota"?"seri-mahkota":"pekan"}catch(e){return"pekan"}}
