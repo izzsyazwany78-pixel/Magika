@@ -45,6 +45,7 @@
     }));
     custom.addEventListener("input", () => setAmount(custom.value, null));
     // Intentionally no checkout request until provider approval and secure backend setup.
+    modal.classList.add("magika-support-modal");
     modal.classList.remove("hidden");
   }
 
