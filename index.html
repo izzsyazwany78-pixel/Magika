@@ -100,11 +100,11 @@
   <script src="magika-post-office.js?v=journal-3"></script>
   <script src="magika-world-map.js?v=world-6"></script>
   <script src="magika-city-prologue.js?v=city-1"></script>
-  <script src="magika-rest.js?v=rest-1"></script>
+  <script src="magika-rest.js?v=rest-2"></script>
   <script src="magika-farming.js?v=journal-1"></script>
   <script src="magika-mill.js?v=xp-1"></script>
   <script src="script.js?v=skills-fix-2"></script>
-  <script src="magika-business.js?v=business-11"></script>
+  <script src="magika-business.js?v=business-11"></script>\n  <script src="magika-daily-report.js?v=report-1"></script>
   <script>
     (()=>{const skillButton=document.querySelector('[data-panel="Kemahiran"]');if(skillButton){skillButton.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();if(window.MagikaSkills&&typeof window.MagikaSkills.open==="function"){window.MagikaSkills.open()}else{const modal=document.getElementById("modal");const title=document.getElementById("modal-title");const content=document.getElementById("modal-content");if(title)title.textContent="Kemahiran";if(content)content.innerHTML="<p>Modul kemahiran belum berjaya dimuatkan. Sila muat semula halaman.</p>";if(modal)modal.classList.remove("hidden")}},true)}})();
     (()=>{const card=document.getElementById("quest-card"),toggle=document.getElementById("journal-toggle");if(!card||!toggle)return;toggle.addEventListener("click",()=>{const closed=card.classList.toggle("journal-hidden");toggle.setAttribute("aria-expanded",String(!closed));toggle.textContent=closed?"›":"‹";toggle.classList.toggle("is-closed",closed);});})();
