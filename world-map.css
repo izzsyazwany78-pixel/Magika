@@ -146,3 +146,16 @@
  --x:31%!important;
  --y:59%!important;
 }
+
+
+/* Kota Seri Mahkota marker spacing refinements */
+#modal.world-map-open .wm-node[data-building="Rumah Bawang Putih & Bawang Merah"]{
+ max-width:none!important;
+ width:max-content!important;
+ min-width:0!important;
+ padding-left:7px!important;
+ padding-right:9px!important;
+}
+#modal.world-map-open .wm-node[data-building="Rumah Bawang Putih & Bawang Merah"] b{
+ white-space:nowrap!important;
+}
