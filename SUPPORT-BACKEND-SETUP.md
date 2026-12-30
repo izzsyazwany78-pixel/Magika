@@ -56,3 +56,7 @@ The webhook route intentionally returns HTTP 503. Do not change it until:
 - webhook signature, amount, currency, merchant reference, final status, and idempotency checks are tested in sandbox.
 
 Do not put provider secrets in browser code or commit them to GitHub. Configure secrets only as Cloudflare Worker/Pages secrets after provider approval.
+
+
+## Deployment note
+The D1 binding `DB` must be configured for the Production environment. Saving a Pages binding change requires a subsequent deployment before Pages Functions can access it. This note was added to trigger a fresh GitHub-connected Pages deployment after the binding was saved.
