@@ -344,3 +344,23 @@ body.game-started .game-shell{visibility:visible}
 .journal-toggle:not(.is-closed){left:calc(10px + min(205px,19vw) - 72px);top:calc(22% + 7px);padding:4px 7px;font-size:9px}
 .journal-toggle:focus-visible{outline:2px solid #fff0b7;outline-offset:3px}
 @media(max-width:600px){.journal-toggle{font-size:10px;padding:6px 8px}.journal-toggle:not(.is-closed){left:calc(10px + min(205px,19vw) - 65px)}}
+
+/* MAGIKA main menu and voluntary rakyat support */
+.on-main-tagline{max-width:620px;margin:12px auto 18px!important;text-align:center;font-size:clamp(13px,1.5vw,19px)!important}
+.on-main-ornament{text-align:center;color:#d6b76e;letter-spacing:.18em;margin:10px 0}
+.on-main-credit{text-align:center;color:#d7bd82;font-family:Georgia,serif;font-style:italic;font-size:clamp(11px,1.1vw,14px)!important;margin:8px auto 22px!important}
+.on-support-card{max-width:680px;margin:18px auto;padding:clamp(14px,2vw,24px);border:1px solid #b89558;border-radius:16px;background:linear-gradient(145deg,rgba(236,222,185,.12),rgba(5,20,16,.42));color:#f3e4bd}
+.on-support-card>b{display:block;text-align:center;color:#f2d48e;font-family:Georgia,serif;font-size:clamp(17px,2vw,24px)}
+.on-support-card>p{text-align:center;line-height:1.5}
+.on-support-goal{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #b895584d;font-size:clamp(11px,1.1vw,14px)}
+.on-support-goal strong{color:#f1d18a;text-align:right}
+.on-support-card>small{display:block;text-align:center;line-height:1.5;color:#d7c69d;margin-top:12px}
+.on-loading-seal{width:76px;height:76px;margin:16px auto;border:2px solid #d7b46c;border-radius:50%;display:grid;place-items:center;color:#f4d48c;font-size:42px;background:radial-gradient(circle,#71552c,#17251d);animation:on-seal-turn 2s ease-in-out infinite}
+.on-loading-line{text-align:center;font-style:italic;color:#e7d29c}
+.on-loading-track{height:4px;max-width:320px;margin:20px auto;background:#6d5a37;border-radius:8px;overflow:hidden}
+.on-loading-track i{display:block;height:100%;width:35%;background:#e2c174;animation:on-loading-progress 1.8s ease-in-out forwards}
+@keyframes on-seal-turn{50%{transform:rotate(180deg) scale(1.08)}}
+@keyframes on-loading-progress{to{width:100%}}
+.on-actions{justify-content:center}
+.on-actions .on-btn{min-width:min(100%,300px)}
+@media(orientation:landscape){.onboarding-wrap{width:min(94vw,1100px)}.onboarding-content{padding:clamp(12px,2vw,28px)}}
