@@ -3,14 +3,14 @@
  const modal=document.getElementById("modal"),title=document.getElementById("modal-title"),content=document.getElementById("modal-content");
  if(!modal||!title||!content)return;
  const realms=[
-  {id:"pekan",name:"Pekan Seri Purnama",kingdom:"Kerajaan Seri Mahkota",desc:"Tempat permulaan pengembaraanmu.",open:true},
-  {id:"seri-mahkota",name:"Kota Seri Mahkota",kingdom:"Kerajaan Seri Mahkota",desc:"Ibu kota kerajaan dan pusat pemerintahan, perdagangan serta urusan diraja.",open:false,level:5,letter:true},
-  {id:"nur-kayangan",name:"Kerajaan Nur Kayangan",desc:"Alam rimba purba, pohon keramat dan rahsia Bunian."},
-  {id:"teluk-sri-bayu",name:"Kerajaan Teluk Sri Bayu",desc:"Negeri pesisir, pelayaran dan perdagangan lautan."},
-  {id:"api-naga",name:"Kerajaan Api Naga",desc:"Tanah gunung berapi, logam dan pertukangan."},
-  {id:"awan-kencana",name:"Kerajaan Awan Kencana",desc:"Istana di awan dan kepulauan yang terapung."},
-  {id:"bayang-sakti",name:"Kerajaan Bayang Sakti",desc:"Wilayah misteri, ilusi dan rahsia bayangan."},
-  {id:"taman-indera",name:"Kerajaan Taman Indera",desc:"Taman mistik dan alam legenda yang tersembunyi."}
+  {id:"pekan",name:"Pekan Seri Purnama",kingdom:"Kerajaan Seri Mahkota",desc:"Tempat permulaan pengembaraanmu.",open:true,x:18,y:68,icon:"⌂"},
+  {id:"seri-mahkota",name:"Kota Seri Mahkota",kingdom:"Kerajaan Seri Mahkota",desc:"Ibu kota kerajaan dan pusat pemerintahan, perdagangan serta urusan diraja.",open:false,level:5,letter:true,x:30,y:37,icon:"♛"},
+  {id:"ardanor",name:"Kerajaan Ardanor",desc:"Wilayah pergunungan bersalji dan kota purba di utara.",x:48,y:17},
+  {id:"elarindel",name:"Kerajaan Elarindel",desc:"Tanah hutan ungu, bunian dan pohon-pohon purba.",x:77,y:20},
+  {id:"sylvaran",name:"Kerajaan Sylvaran",desc:"Rimba luas yang dipenuhi sungai dan makhluk alam.",x:58,y:44},
+  {id:"drakazul",name:"Kerajaan Drakazul",desc:"Wilayah gunung berapi, naga dan logam berharga.",x:88,y:43},
+  {id:"varunath",name:"Kerajaan Varunath",desc:"Kerajaan gurun berbatu dan kota-kota perdagangan.",x:49,y:77},
+  {id:"lunafae",name:"Kerajaan Lunafae",desc:"Wilayah air terjun, kristal dan cahaya bulan.",x:78,y:73}
  ];
  let selected="pekan",active=loadActive();
  function loadActive(){try{return localStorage.getItem(KEY)==="seri-mahkota"?"seri-mahkota":"pekan"}catch(e){return"pekan"}}
@@ -25,7 +25,7 @@
   const nodes=realms.map(r=>{
    const available=r.id==="pekan"||(r.id==="seri-mahkota"&&isUnlocked);
    const current=r.id===active;
-   return '<button class="wm-node '+(available?"available":"locked")+(current?" current":"")+'" data-realm="'+r.id+'" '+(available?"":"disabled")+'><span class="wm-node-icon">'+(r.id==="pekan"?"⌂":r.id==="seri-mahkota"?"♛": "🔒")+'</span><b>'+esc(r.name)+'</b><small>'+(available?(current?"Sedang diterokai":"Boleh dilawati"):"Akan Datang")+'</small></button>';
+   return '<button class="wm-node '+(available?"available":"locked")+(current?" current":"")+'" style="--x:'+r.x+'%;--y:'+r.y+'%" data-realm="'+r.id+'" '+(available?"":"disabled")+'><span class="wm-node-icon">'+(r.icon||(r.id==="pekan"?"⌂":r.id==="seri-mahkota"?"♛":"🔒"))+'</span><b>'+esc(r.name)+'</b><small>'+(available?(current?"Sedang diterokai":"Boleh dilawati"):"Akan Datang")+'</small></button>';
   }).join("");
   const reqLevel=level()>=5,reqLetter=inviteReceived();
   content.innerHTML='<section class="world-map-ui"><div class="wm-map-art" role="group" aria-label="Peta Dunia MAGIKA"><div class="wm-compass">✥<small>UTARA</small></div><div class="wm-route"></div>'+nodes+'</div><aside class="wm-detail"><div class="wm-kicker">WILAYAH MAGIKA · TUJUH KERAJAAN</div><h3 id="wm-detail-title"></h3><p id="wm-detail-desc"></p><div class="wm-req"><b>Syarat Pembukaan Kota Seri Mahkota</b><span class="'+(reqLevel?"done":"")+'">'+(reqLevel?"✓":"○")+' Capai Tahap 5 <small>(Tahap semasa: '+level()+')</small></span><span class="'+(reqLetter?"done":"")+'">'+(reqLetter?"✓":"○")+' Terima Surat Jemputan Diraja</span></div><p class="wm-status" id="wm-status"></p><button class="wm-travel" id="wm-travel" '+(isUnlocked?"":"disabled")+'>'+(isUnlocked?(active==="seri-mahkota"?"Kembali ke Pekan":"Pergi ke Kota"):"Kota Masih Terkunci")+'</button></aside><div class="wm-legend"><span>✦ Boleh dilawati</span><span>🔒 Akan datang</span><span>⋯ Laluan perjalanan</span></div></section>';
