@@ -61,7 +61,7 @@
       </div>
       <div class="location-label"><small>KERAJAAN SERI MAHKOTA</small><strong>Pekan Seri Purnama</strong></div>
       <div class="map-controls"><button id="zoom-out" aria-label="Zum keluar">−</button><button id="zoom-in" aria-label="Zum masuk">+</button><button id="reset-view" aria-label="Tetapkan paparan">⌖</button></div>
-      <button class="journal-toggle" id="journal-toggle" type="button" aria-controls="quest-card" aria-expanded="true">Tutup misi</button><div class="quest-card" id="quest-card"></div>
+      <button class="journal-toggle" id="journal-toggle" type="button" aria-controls="quest-card" aria-expanded="true">‹</button><div class="quest-card" id="quest-card"></div>
       <div class="hint">Sentuh bangunan atau penduduk untuk berinteraksi.</div>
       <div class="interaction-card hidden" id="interaction"><button class="close" id="interaction-close">×</button><small>LOKASI / PENDUDUK</small><strong id="interaction-title"></strong><p id="interaction-text"></p><button id="interaction-action">Berinteraksi</button></div>
     </section>
@@ -107,7 +107,7 @@
   <script src="magika-business.js?v=business-11"></script>
   <script>
     (()=>{const skillButton=document.querySelector('[data-panel="Kemahiran"]');if(skillButton){skillButton.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();if(window.MagikaSkills&&typeof window.MagikaSkills.open==="function"){window.MagikaSkills.open()}else{const modal=document.getElementById("modal");const title=document.getElementById("modal-title");const content=document.getElementById("modal-content");if(title)title.textContent="Kemahiran";if(content)content.innerHTML="<p>Modul kemahiran belum berjaya dimuatkan. Sila muat semula halaman.</p>";if(modal)modal.classList.remove("hidden")}},true)}})();
-    (()=>{const card=document.getElementById("quest-card"),toggle=document.getElementById("journal-toggle");if(!card||!toggle)return;toggle.addEventListener("click",()=>{const closed=card.classList.toggle("journal-hidden");toggle.setAttribute("aria-expanded",String(!closed));toggle.textContent=closed?"✦ Misi":"Tutup misi";toggle.classList.toggle("is-closed",closed);});})();
+    (()=>{const card=document.getElementById("quest-card"),toggle=document.getElementById("journal-toggle");if(!card||!toggle)return;toggle.addEventListener("click",()=>{const closed=card.classList.toggle("journal-hidden");toggle.setAttribute("aria-expanded",String(!closed));toggle.textContent=closed?"›":"‹";toggle.classList.toggle("is-closed",closed);});})();
   </script>
   <script>
     // Preserve modal and nested-list scroll positions when a tab re-renders its contents.
