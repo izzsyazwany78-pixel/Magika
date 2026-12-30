@@ -3,14 +3,14 @@
  const modal=document.getElementById("modal"),title=document.getElementById("modal-title"),content=document.getElementById("modal-content");
  if(!modal||!title||!content)return;
  const realms=[
-  {id:"pekan",name:"Pekan Seri Purnama",kingdom:"Kerajaan Seri Mahkota",desc:"Tempat permulaan pengembaraanmu.",open:true,x:28,y:70,icon:"⌂"},
-  {id:"seri-mahkota",name:"Kota Seri Mahkota",kingdom:"Kerajaan Seri Mahkota",desc:"Ibu kota kerajaan dan pusat pemerintahan, perdagangan serta urusan diraja.",open:false,level:5,letter:true,x:40,y:40,icon:"♛"},
-  {id:"nur-kayangan",name:"Kerajaan Nur Kayangan",desc:"Wilayah kayangan yang diselubungi cahaya, awan tinggi dan rahsia purba.",x:57,y:14,icon:"✧"},
-  {id:"teluk-sri-bayu",name:"Kerajaan Teluk Sri Bayu",desc:"Negeri pesisir dengan teluk luas, pelabuhan dan kehidupan maritim.",x:81,y:22,icon:"⚓"},
-  {id:"api-naga",name:"Kerajaan Api Naga",desc:"Wilayah gunung berapi, naga dan logam berharga.",x:64,y:48,icon:"♨"},
-  {id:"awan-kencana",name:"Kerajaan Awan Kencana",desc:"Tanah tinggi yang megah, disinari cahaya keemasan di balik awan.",x:91,y:48,icon:"☁"},
-  {id:"bayang-sakti",name:"Kerajaan Bayang Sakti",desc:"Wilayah misteri yang menyimpan ilmu lama dan kuasa tersembunyi.",x:56,y:80,icon:"☾"},
-  {id:"taman-indera",name:"Kerajaan Taman Indera",desc:"Negeri taman indah yang kaya dengan flora, fauna dan keajaiban alam.",x:81,y:77,icon:"❀"}
+  {id:"pekan",name:"Pekan Seri Purnama",kingdom:"Kerajaan Seri Mahkota",desc:"Tempat permulaan pengembaraanmu.",open:true,x:32.5,y:61,icon:"⌂"},
+  {id:"seri-mahkota",name:"Kota Seri Mahkota",kingdom:"Kerajaan Seri Mahkota",desc:"Ibu kota kerajaan dan pusat pemerintahan, perdagangan serta urusan diraja.",open:false,level:5,letter:true,x:38.8,y:31,icon:"♛"},
+  {id:"nur-kayangan",name:"Kerajaan Nur Kayangan",desc:"Wilayah kayangan yang diselubungi cahaya, awan tinggi dan rahsia purba.",x:54.4,y:22,icon:"✧"},
+  {id:"teluk-sri-bayu",name:"Kerajaan Teluk Sri Bayu",desc:"Negeri pesisir dengan teluk luas, pelabuhan dan kehidupan maritim.",x:54.5,y:66,icon:"⚓"},
+  {id:"api-naga",name:"Kerajaan Api Naga",desc:"Wilayah gunung berapi, naga dan logam berharga.",x:87.8,y:42,icon:"♨"},
+  {id:"awan-kencana",name:"Kerajaan Awan Kencana",desc:"Tanah tinggi yang megah, disinari cahaya keemasan di balik awan.",x:75.8,y:24,icon:"☁"},
+  {id:"bayang-sakti",name:"Kerajaan Bayang Sakti",desc:"Wilayah misteri yang menyimpan ilmu lama dan kuasa tersembunyi.",x:82.2,y:65,icon:"☾"},
+  {id:"taman-indera",name:"Kerajaan Taman Indera",desc:"Negeri taman indah yang kaya dengan flora, fauna dan keajaiban alam.",x:63.6,y:44,icon:"❀"}
  ];
  let selected="pekan",active=loadActive();
  function loadActive(){try{return localStorage.getItem(KEY)==="seri-mahkota"?"seri-mahkota":"pekan"}catch(e){return"pekan"}}
