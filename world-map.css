@@ -47,3 +47,24 @@
  #modal.world-map-open .wm-node small{font-size:8px}
  #modal.world-map-open .wm-legend{max-width:50%;font-size:8px}
 }
+
+/* Approved MAGIKA world-map artwork and compact kingdom markers */
+#modal.world-map-open .wm-map-art{
+ background-image:url("assets/world-map/magika-world-map.webp")!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+#modal.world-map-open .wm-map-art:before,
+#modal.world-map-open .wm-map-art:after{background:none!important}
+#modal.world-map-open .wm-node{
+ min-width:0!important;
+ max-width:90px!important;
+ padding:4px 5px!important;
+ gap:2px!important;
+ transform:translate(-50%,-50%) scale(.6)!important;
+ transform-origin:center center!important;
+}
+#modal.world-map-open .wm-node-icon{font-size:11px!important;line-height:1}
+#modal.world-map-open .wm-node b{font-size:10px!important;line-height:1.05}
+#modal.world-map-open .wm-node small{font-size:7px!important;line-height:1}
