@@ -1,0 +1,29 @@
+/* MAGIKA Support — emerald and antique-gold theme */
+.magika-support{color:#f6e9c8;font-family:Georgia,"Times New Roman",serif}
+.magika-support .ms-intro{text-align:center;padding:5px 4px 16px}
+.magika-support .ms-sigil{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 8px;border:1px solid #d8b66b;border-radius:50%;color:#f1d58d;font-size:27px;background:radial-gradient(circle,#385342,#10231b)}
+.magika-support .ms-kicker{margin:0;color:#d9bd79;font:10px Arial,sans-serif;letter-spacing:1.7px}
+.magika-support h3{margin:8px 0;color:#f3d58e;font-size:clamp(20px,4vw,27px)}
+.magika-support .ms-intro p:last-child{margin:5px auto 0;max-width:420px;color:#d9d0b8;font-size:13px;line-height:1.5}
+.magika-support .ms-section{padding:15px 0;border-top:1px solid #8a7040;border-bottom:1px solid #8a7040}
+.magika-support .ms-label{display:block;margin:0 0 9px;color:#f1d58d;font-size:13px}
+.magika-support .ms-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:15px}
+.magika-support .ms-amount{min-height:42px;border:1px solid #b99a5a;border-radius:7px;background:linear-gradient(#263d30,#10251c);color:#f6e3ad;font-weight:bold}
+.magika-support .ms-amount.is-selected{border-color:#ffe7a3;background:linear-gradient(#8c6a31,#4b3b1e);box-shadow:0 0 0 2px #d8b66b44}
+.magika-support .ms-custom-wrap{display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid #9a8250;border-radius:7px;background:#091a13}
+.magika-support .ms-custom-wrap span{color:#e8cb83}
+.magika-support .ms-custom-wrap input{width:100%;min-width:0;height:42px;border:0;outline:0;background:transparent;color:#fff1d2;font:16px Georgia,serif}
+.magika-support .ms-custom-wrap input::placeholder{color:#8f967e}
+.magika-support .ms-selected{min-height:17px;margin:8px 0 0;color:#d8c99f;font-size:12px}
+.magika-support .ms-provider{display:flex;align-items:center;gap:11px;margin:15px 0;padding:12px;border:1px solid #78623a;border-radius:8px;background:#0c2119}
+.magika-support .ms-provider-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border:1px solid #d8b66b;border-radius:7px;color:#f1d58d;font-size:25px}
+.magika-support .ms-provider strong,.magika-support .ms-provider small{display:block}
+.magika-support .ms-provider strong{color:#f4dda1;font-size:13px}
+.magika-support .ms-provider small{margin-top:3px;color:#cfc5a9;font:11px/1.4 Arial,sans-serif}
+.magika-support .ms-status{margin-left:auto;padding:5px 7px;border:1px solid #92784a;border-radius:4px;color:#e4c77e;font:9px Arial,sans-serif;white-space:nowrap}
+.magika-support .ms-notice{padding:12px;border-left:3px solid #d4ad60;border-radius:4px;background:#2a2a1c}
+.magika-support .ms-notice strong{color:#f3d58e;font-size:13px}
+.magika-support .ms-notice p{margin:5px 0 0;color:#e0d7c0;font:12px/1.55 Arial,sans-serif}
+.magika-support .ms-pay{width:100%;min-height:44px;margin-top:13px;border:1px solid #9c885d;border-radius:7px;background:#344137;color:#b9b49d;font-weight:bold;cursor:not-allowed;opacity:.8}
+.magika-support .ms-footnote{margin:10px 0 0;color:#a9ad98;font:10px/1.5 Arial,sans-serif;text-align:center}
+@media(max-width:420px){.magika-support .ms-provider{flex-wrap:wrap}.magika-support .ms-status{margin-left:49px}}
