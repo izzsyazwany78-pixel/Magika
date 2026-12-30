@@ -84,3 +84,17 @@
  --x:43%!important;
  --y:43%!important;
 }
+
+/* Position the atlas artwork to the right of the kingdom information HUD */
+#modal.world-map-open .wm-map-art{
+ background-size:88% 92%!important;
+ background-position:100% 50%!important;
+ background-repeat:no-repeat!important;
+ background-color:#0d3940!important;
+}
+@media(max-width:700px){
+ #modal.world-map-open .wm-map-art{
+  background-size:88% 92%!important;
+  background-position:100% 50%!important;
+ }
+}
