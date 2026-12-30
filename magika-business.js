@@ -61,7 +61,7 @@ function renderCashier(){
   if(input?.value===""||!Number.isInteger(answer)||answer<0){receiptMessage="Masukkan jumlah baki dalam nombor bulat.";receiptGood=false;renderCashier();return}
   if(answer!==customer.change){receiptMessage="Baki tidak tepat. Cuba kira semula!";receiptGood=false;const panel=document.getElementById("modal").querySelector(".modal-panel"),top=panel?.scrollTop;renderCashier();if(panel)panel.scrollTop=top||0;return}
   for(const x of customer.cart){stock[b.id][x.id]-=x.qty}
-  accounts[b.id]=money(b.id)+customer.total;save();cashSave();
+  accounts[b.id]=money(b.id)+customer.total;save();cashSave();window.MagikaDailyReport?.record?.("businessIncome",customer.total);
   receiptMessage="Betul! Transaksi berjaya. "+customer.total+" S dimasukkan ke akaun kedai.";receiptGood=true;
   const feedback=document.createElement("p");feedback.className="cashier-feedback good";feedback.textContent=receiptMessage;const tip=content.querySelector(".cashier-tip");if(tip)tip.replaceWith(feedback);else content.querySelector(".cashier-right")?.appendChild(feedback);
   const account=content.querySelector(".cashier-account strong");if(account)account.textContent=money(b.id).toLocaleString("en-US")+" S";
