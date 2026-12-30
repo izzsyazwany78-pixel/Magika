@@ -27,3 +27,8 @@
 .magika-support .ms-pay{width:100%;min-height:44px;margin-top:13px;border:1px solid #9c885d;border-radius:7px;background:#344137;color:#b9b49d;font-weight:bold;cursor:not-allowed;opacity:.8}
 .magika-support .ms-footnote{margin:10px 0 0;color:#a9ad98;font:10px/1.5 Arial,sans-serif;text-align:center}
 @media(max-width:420px){.magika-support .ms-provider{flex-wrap:wrap}.magika-support .ms-status{margin-left:49px}}
+
+/* Allow the support dialog to open on phones even though gameplay itself is landscape-only. */
+@media(orientation:portrait){
+  .modal.magika-support-modal{display:grid!important}
+}
