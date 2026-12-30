@@ -57,12 +57,12 @@
   const layer=document.getElementById("building-hotspots");
   if(layer){
    if(isCity){layer.innerHTML=[
-    ["Istana Kencana",50,20,"Kediaman Sultan Arman Shah dan Sultanah Seri Melur."],
-    ["Rumah Hang Tuah",20,40,"Kediaman Laksamana Hang Tuah."],
-    ["Rumah Bawang Putih & Bawang Merah",19,69,"Kediaman dua saudari dan lokasi storyline mereka."],
+    ["Istana Kencana",50,27,"Kediaman Sultan Arman Shah dan Sultanah Seri Melur."],
+    ["Rumah Hang Tuah",27,40,"Kediaman Laksamana Hang Tuah."],
+    ["Rumah Bawang Putih & Bawang Merah",27,69,"Kediaman dua saudari dan lokasi storyline mereka."],
     ["Pasar Seri Mahkota",51,61,"Pasar utama dengan kategori barangan yang lebih luas."],
     ["Makmal Alchemy",78,49,"Tempat mempelajari resipi, menghasilkan ramuan dan bereksperimen."],
-    ["Gunung Ledang",82,18,"Kawasan quest Puteri Gunung Ledang."]
+    ["Gunung Ledang",82,22,"Kawasan quest Puteri Gunung Ledang."]
    ].map(x=>'<button class="building-button" style="--x:'+x[1]+'%;--y:'+x[2]+'%" data-building="'+esc(x[0])+'" data-desc="'+esc(x[3])+'"><span>✦</span>'+esc(x[0])+'</button>').join("");}
    else if(!layer.querySelector('[data-building="Pasar Seri Purnama"]')){layer.innerHTML=[
     ["Dewan Pekan",35,22,"Balai pertemuan dan tempat pengumuman rasmi pekan.","🏛"],
