@@ -377,3 +377,20 @@ body.game-started .game-shell{visibility:visible}
 .on-orientation-five{height:5px;max-width:420px;margin:24px auto 8px}
 .on-orientation-five i{width:0;animation:on-loading-progress 5s linear forwards}
 @media(orientation:landscape){.onboarding-wrap{max-height:94vh}.onboarding-content{justify-content:center}.on-loading-line{max-width:720px;margin-left:auto;margin-right:auto}}
+
+/* MAGIKA voluntary support fund target and payment selection */
+.on-support-progress-head,.on-support-progress-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;font-size:clamp(11px,1.2vw,14px)}
+.on-support-progress-head{color:#d9c99f}
+.on-support-progress-head strong,.on-support-progress-foot strong{color:#f1d18a}
+.on-support-progress{height:13px;margin-top:8px;overflow:hidden;border:1px solid #b89558;border-radius:99px;background:#071811;box-shadow:inset 0 2px 5px #0008}
+.on-support-progress i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#547d58,#d8b66b);box-shadow:0 0 10px #d8b66b88;transition:width .5s ease}
+.on-support-progress-foot{margin-top:6px;color:#d7c69d}
+.on-support-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}
+.on-support-amount{min-height:45px;border:1px solid #b89558;border-radius:8px;background:linear-gradient(145deg,#263d30,#10251c);color:#f5dda1;font-weight:bold;font-family:Georgia,serif}
+.on-support-amount.selected{background:linear-gradient(145deg,#8c6a31,#4b3b1e);border-color:#ffe7a3;box-shadow:0 0 0 2px #d8b66b44}
+.on-support-payment-card>.on-label{display:block;margin:0 0 7px;text-align:left;color:#f1d18a}
+.on-support-payment-card>.on-input{width:100%;box-sizing:border-box}
+.on-support-choice{min-height:18px;text-align:center;color:#e6cf9b;font-size:12px}
+.on-support-payment-notice{margin-top:15px;padding:12px;border-left:3px solid #d4ad60;border-radius:5px;background:#2a2a1c;text-align:left}
+.on-support-payment-notice b{color:#f3d58e}
+.on-support-payment-notice p{margin:6px 0 0;color:#e0d7c0;font-size:12px;line-height:1.55}
