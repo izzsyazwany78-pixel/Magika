@@ -3,7 +3,7 @@
  const modal=document.getElementById("modal"),title=document.getElementById("modal-title"),content=document.getElementById("modal-content");
  if(!modal||!title||!content)return;
  const realms=[
-  {id:"pekan",name:"Pekan Seri Purnama",kingdom:"Kerajaan Seri Mahkota",desc:"Tempat permulaan pengembaraanmu.",open:true,x:32.5,y:61,icon:"⌂"},
+  {id:"pekan",name:"Pekan Seri Purnama",kingdom:"Kerajaan Seri Mahkota",desc:"Tempat permulaan pengembaraanmu.",open:true,x:34.2,y:65.8,icon:"⌂"},
   {id:"seri-mahkota",name:"Kota Seri Mahkota",kingdom:"Kerajaan Seri Mahkota",desc:"Ibu kota kerajaan dan pusat pemerintahan, perdagangan serta urusan diraja.",open:false,level:5,letter:true,x:38.8,y:31,icon:"♛"},
   {id:"nur-kayangan",name:"Kerajaan Nur Kayangan",desc:"Wilayah kayangan yang diselubungi cahaya, awan tinggi dan rahsia purba.",x:54.4,y:22,icon:"✧"},
   {id:"teluk-sri-bayu",name:"Kerajaan Teluk Sri Bayu",desc:"Negeri pesisir dengan teluk luas, pelabuhan dan kehidupan maritim.",x:54.5,y:66,icon:"⚓"},
