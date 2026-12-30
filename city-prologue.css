@@ -19,3 +19,18 @@
 .mht-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .mht-toast b,.mht-toast span{display:block}.mht-toast b{color:#e7c879;font-size:11px;letter-spacing:2px}.mht-toast span{margin:7px 0 12px;font-size:15px}.mht-toast button{padding:8px 16px;border:1px solid #c8aa68;border-radius:7px;background:#e7d29a;color:#1b3024;font-weight:bold}
 @media(orientation:portrait){.mht-actions{grid-template-columns:1fr}.mht-panel{max-height:82vh}}
+
+/* Compact fixed-viewport story dialog: no scrolling */
+.mht-overlay{padding:12px;box-sizing:border-box}
+.mht-panel{width:min(520px,calc(100vw - 28px));height:auto;max-height:calc(100dvh - 28px);overflow:hidden;box-sizing:border-box;padding:clamp(14px,2.2vw,22px);border-radius:13px}
+.mht-kicker{font-size:8px;letter-spacing:1.5px}
+.mht-panel h2{font-size:clamp(17px,2.2vw,23px);margin:7px 0}
+.mht-panel p{font-size:clamp(11px,1.35vw,13px);line-height:1.45;margin:7px 0 10px}
+.mht-mission{padding:8px 10px;margin:9px 0;border-radius:7px;font-size:11px}
+.mht-mission small{font-size:10px;line-height:1.35}
+.mht-actions{gap:7px;margin-top:10px}
+.mht-actions button{min-height:34px;padding:7px 9px;font-size:11px;border-radius:7px}
+.mht-close{margin-top:9px;padding:6px 11px;font-size:10px}
+.mht-toast{width:min(360px,calc(100vw - 32px));padding:11px 13px}
+.mht-toast b{font-size:9px}.mht-toast span{font-size:12px;margin:5px 0 8px}.mht-toast button{padding:6px 11px;font-size:10px}
+@media(orientation:portrait){.mht-panel{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:hidden;padding:15px}.mht-actions{grid-template-columns:1fr}.mht-actions button{min-height:32px}.mht-panel p{font-size:12px;line-height:1.4}}
