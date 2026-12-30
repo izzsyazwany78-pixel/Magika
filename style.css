@@ -394,3 +394,10 @@ body.game-started .game-shell{visibility:visible}
 .on-support-payment-notice{margin-top:15px;padding:12px;border-left:3px solid #d4ad60;border-radius:5px;background:#2a2a1c;text-align:left}
 .on-support-payment-notice b{color:#f3d58e}
 .on-support-payment-notice p{margin:6px 0 0;color:#e0d7c0;font-size:12px;line-height:1.55}
+
+/* MAGIKA manual support total and QR screen */
+.on-support-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 4px;padding:14px 0;border-top:1px solid #b8955866;border-bottom:1px solid #b8955866;color:#d9c99f}
+.on-support-total strong,.on-support-qr-amount{color:#f1d18a;font-size:clamp(20px,2.5vw,28px);font-family:Georgia,serif}
+.on-support-qr-image{display:block;width:min(100%,330px);height:auto;margin:16px auto;padding:10px;background:#fff;border:1px solid #d8b66b;border-radius:12px}
+.on-support-qr-amount{text-align:center;margin:12px 0}
+.on-support-qr-instruction{text-align:center;line-height:1.6}

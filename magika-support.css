@@ -32,3 +32,9 @@
 @media(orientation:portrait){
   .modal.magika-support-modal{display:grid!important}
 }
+
+/* Manual personal QR checkout */
+.magika-support .ms-qr-image{display:block;width:min(100%,320px);height:auto;margin:14px auto;padding:10px;background:#fff;border:1px solid #d8b66b;border-radius:10px;image-rendering:auto}
+.magika-support .ms-qr-amount{text-align:center;margin-top:16px;color:#f3d58e;font-size:25px;font-weight:bold}
+.magika-support .ms-qr-note{color:#e0d7c0;font:12px/1.55 Arial,sans-serif;text-align:center}
+.magika-support .ms-pay:disabled{opacity:.55;cursor:not-allowed}
